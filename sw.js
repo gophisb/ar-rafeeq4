@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rafeeq4-core-v26';
+const CACHE_NAME = 'rafeeq4-core-v27';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const APP_SHELL = [
   './config.js',
   './prayer.js',
   './vendor/mihrab-algeria.js',
+  './js/rafeeq-prayer-times.js',
   './locations.js',
   './router.js?v=6201a31',
   './app.js',
