@@ -119,11 +119,59 @@
         if (minutes === null) continue;
         const at = dateAt(day, minutes);
         if (at.getTime() > now.getTime() + 5000) {
-          entries.push({ title: PRAYER_NAMES[key], at: at.getTime() });
+          entries.push({ key, title: PRAYER_NAMES[key], at: at.getTime() });
         }
       }
     }
     return entries.sort((a, b) => a.at - b.at);
+  }
+
+  function localDateKey(date) {
+    return [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      String(date.getDate()).padStart(2, '0')
+    ].join('-');
+  }
+
+  function formatDisplayTimes(times, keys) {
+    const formatted = {};
+    for (const key of keys) {
+      const value = times && times.formatted && times.formatted[key];
+      if (typeof value !== 'string' || !/^[0-9]{2}:[0-9]{2}$/.test(value)) {
+        throw new Error('Invalid Mihrab display time: ' + key);
+      }
+      formatted[key] = value;
+    }
+    return formatted;
+  }
+
+  function buildPrayerSurfaceDisplay(location) {
+    const now = new Date();
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const keys = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    const times = window.RafeeqPrayerTimes.calculate(now, location);
+    const tomorrowTimes = window.RafeeqPrayerTimes.calculate(tomorrow, location);
+
+    let hijriDate = 'التاريخ الهجري غير متاح';
+    try {
+      hijriDate = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).format(now);
+    } catch (_) {}
+
+    return {
+      city: location.name || location.city || 'موقعك الحالي',
+      gregorianDate: new Intl.DateTimeFormat('ar-DZ', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).format(now),
+      hijriDate,
+      dateKey: localDateKey(now),
+      tomorrowDateKey: localDateKey(tomorrow),
+      times: formatDisplayTimes(times, keys),
+      tomorrowTimes: formatDisplayTimes(tomorrowTimes, keys)
+    };
   }
 
   let lastSurfaceSignature = '';
@@ -132,9 +180,10 @@
     if (!surface || typeof surface.updateSchedule !== 'function') return;
     try {
       const prayers = buildPrayerSurfaceSchedule(location);
-      const signature = JSON.stringify(prayers);
+      const display = buildPrayerSurfaceDisplay(location);
+      const signature = JSON.stringify({ prayers, display });
       if (!force && signature === lastSurfaceSignature) return;
-      await surface.updateSchedule({ prayers });
+      await surface.updateSchedule({ prayers, display });
       lastSurfaceSignature = signature;
     } catch (error) {
       console.warn('تعذر تحديث أداة الصلاة أو إشعار شاشة القفل.', error);

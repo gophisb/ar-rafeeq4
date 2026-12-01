@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rafeeq4-core-v29';
+const CACHE_NAME = 'rafeeq4-core-v30';
 const APP_SHELL = [
   './',
   './index.html',

@@ -103,3 +103,15 @@ Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201
 - CI: Android build #45 PASS; adhan/widget/prayer regression tests PASS; APK v2 signature PASS; RAECS run #637 PASS.
 - APK: 35 MB; SHA-256 `fc9443e27e6bc4b283198164cce215732413586d95dc6a8f3e15d055014798f6`; artifact ID `15458668236`.
 - Runtime: no claim of actual audio playback, volume-key response, stop action, or reboot restore on the user's device until physical testing.
+
+
+## Active scoped task — RAFEEQ-LARGE-PRAYER-WIDGET-001
+
+- Status: TESTED (CI); real-device widget, date rollover, and launcher verification remain pending.
+- Branch: \`feat/rafeeq-large-prayer-widget-2026-12-01\`; draft PR targets the tested adhan-reliability branch.
+- Base: \`06296d18521ff3d6ca1d623856c4355fcc387c32\`.
+- Scope: expand the existing native RemoteViews widget to show city, Gregorian/Hijri dates, native current clock, next prayer/time/countdown, and all six daily Mihrab times including sunrise.
+- Data contract: the web bridge supplies validated display data from \`RafeeqPrayerTimes.calculate\`; native code stores and renders it. The existing future prayer schedule remains the source for next-prayer selection and lock-screen countdown.
+- Protected: prayer engine and calculations, qibla, adhan playback/scheduling, Quran and other content, app identity, dependencies, governance policy/invariants.
+- No Compose/Glance migration and no new dependencies.
+- Real-device widget sizing, launcher rendering, date/location accuracy, lock-screen display, and adhan behavior remain unproven.

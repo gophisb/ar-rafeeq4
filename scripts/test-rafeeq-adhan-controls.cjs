@@ -43,7 +43,7 @@ assert.match(stopReceiver, /manager\.cancel\(42001\)/);
 assert.match(bootReceiver, /RafeeqAdhanPlugin\.restoreScheduledAlarms/);
 assert.match(installer, /RafeeqAdhanStopReceiver\.java/);
 assert.match(installer, /SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED/);
-assert.match(serviceWorker, /rafeeq4-core-v29/);
+assert.match(serviceWorker, /rafeeq4-core-v30/);
 assert.match(workflow, /feat\/rafeeq-adhan-controls-reliability-2026-12-01/);
 
 console.log('PASS: single full-adhan playback path, alarm-volume audio attributes, stop action, exact-alarm permission, and reboot restore.');
