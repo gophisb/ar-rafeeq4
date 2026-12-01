@@ -67,3 +67,14 @@ Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201
 - Static review: 34 CSS selectors mapped to existing home-page classes; no missing selectors found.
 - CI: RAECS Governance Gate passed. Android build result is UNVERIFIED: the available GitHub Actions integration cannot list push-triggered runs or dispatch a workflow; no APK is claimed.
 - Next gate: build and verify APK, then review actual Android screenshot before marking TESTED/PROVEN.
+
+
+## Active scoped task — RAFEEQ-PRAYER-SOURCE-001
+
+- Status: IMPLEMENTED; automated verification in progress.
+- Branch: `feat/rafeeq-prayer-source-unification-2026-12-01`; PR #23 targets the approved design branch.
+- Base: `c882dae3be54acb09737ba3b0c6cbac06443c475`.
+- Scope: validated adapter over the bundled Mihrab Algeria engine; home/prayer next-prayer display, Ramadan inputs, two-day native schedule, offline shell, and regression test.
+- Protected: Qibla source, Islamic content/audio data, app identity, dependencies, and governance policy/invariants.
+- CI: Android build #29 and RAECS run #589 started; outcomes not yet verified.
+- Runtime: no device behavior is claimed. Native widget, lock-screen display, and adhan playback improvements remain subsequent gated phases.
