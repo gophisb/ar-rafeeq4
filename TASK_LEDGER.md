@@ -71,3 +71,17 @@ RAECS uses explicit task IDs to keep agent work bounded and auditable.
 - **Risk:** HIGH — Android launcher/notification lifecycle and background scheduling.
 - **Rollback:** revert this task's commits on its isolated branch only; never modify `main` or merge PR #23 as part of this task.
 - **Status:** TESTED for static integration checks, Android build, APK v2 signature, and RAECS. Device behavior remains unverified; PROVEN is not claimed.
+
+
+| RAFEEQ-ADHAN-CONTROLS-001 | Ensure single full-adhan playback, alarm-volume control, stop action, and exact-alarm restoration | TESTED (CI); physical-device verification pending | agent | PR #25; Android build #45 PASS; RAECS #637 PASS; adhan regression tests PASS; APK v2 signature PASS; SHA-256 fc9443e27e6bc4b283198164cce215732413586d95dc6a8f3e15d055014798f6 |
+
+## RAFEEQ-ADHAN-CONTROLS-001 Contract
+
+- **Objective:** Make full automatic adhan playback reliable and controllable while preserving the existing prayer engine and audio asset.
+- **Allowed files:** `scripts/android/RafeeqAdhanPlugin.java`, `scripts/android/RafeeqAdhanService.java`, `scripts/android/RafeeqAdhanStopReceiver.java`, `scripts/android/RafeeqAdhanBootReceiver.java`, `scripts/install-android-adhan.mjs`, `js/native-notifications.js`, `pages/settings.js`, `sw.js`, `package.json`, `scripts/test-rafeeq-adhan-controls.cjs`, `scripts/test-rafeeq-widget-install.cjs`, the Android build workflow trigger, this ledger, project state, and task OPLOG.
+- **Protected:** Qibla and compass; Mihrab engine/adapter; prayer widget/lock-screen provider; Quran, Tafsir, Azkar, Nawawi and all audio assets; package identity; dependency set; governance constitution, policy, and invariants.
+- **Acceptance:** (1) one audible full-adhan path only; (2) local notification path silent; (3) playback notification includes stop action; (4) player uses `AudioAttributes.USAGE_ALARM`; (5) alarm timestamps persist and future exact alarms restore after boot/package/time/permission changes; (6) native scheduling is not blocked by LocalNotifications permission; (7) exact-alarm access is checked/requested where required; (8) regression tests, Android build, APK signature, and RAECS pass.
+- **Verification:** `npm run test:prayer-bundle`; Android Gradle build; APK v2 signature; RAECS; scope review. Physical-device audio, volume-button, stop-action, permission, and reboot tests remain mandatory before PROVEN.
+- **Risk:** HIGH — timed audio, exact alarms, foreground-service lifecycle, and OEM audio routing.
+- **Rollback:** revert this task's commits on its isolated branch only; do not modify `main` or merge PR #24 as part of this task.
+- **Status:** TESTED for static regression tests, Android build, APK v2 signature, and RAECS. Physical-device behavior is unverified; PROVEN is not claimed.

@@ -91,3 +91,15 @@ Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201
 - CI: Android build #42 PASS; native integration test PASS; APK v2 signature PASS; RAECS run #619 PASS.
 - APK: 35 MB; SHA-256 `0e92a48297af9239587ed7ea0421c605aea30111ebab48ade4066d3f8f70439b`; artifact ID `15458757133`.
 - Runtime: widget must be added manually from Android launcher Widgets picker. Lock-screen content depends on device lock-screen notification settings; Android 13+ requires notification permission. Real-device behavior not yet verified.
+
+
+## Active scoped task — RAFEEQ-ADHAN-CONTROLS-001
+
+- Status: TESTED (automated/CI); physical-device verification pending.
+- Branch: `feat/rafeeq-adhan-controls-reliability-2026-12-01`; draft PR #25 targets PR #24's tested branch.
+- Base: `d0442f96c7ed21f735b969063fdfb11934fd25d4`; tested head: `bdbac61936c9fbfc43d7aff037cad3a34b5dd82c`.
+- Scope: silent local notification channel, native full-adhan playback control/stop action, alarm-volume audio attributes, persisted exact alarm timestamps, boot/time/permission restoration, and Android 12+ exact-alarm permission flow.
+- Protected: Qibla, Mihrab engine/adapter, prayer widget/lock-screen provider, Quran and other content, adhan audio file, app identity, dependencies, and governance policy/invariants.
+- CI: Android build #45 PASS; adhan/widget/prayer regression tests PASS; APK v2 signature PASS; RAECS run #637 PASS.
+- APK: 35 MB; SHA-256 `fc9443e27e6bc4b283198164cce215732413586d95dc6a8f3e15d055014798f6`; artifact ID `15458668236`.
+- Runtime: no claim of actual audio playback, volume-key response, stop action, or reboot restore on the user's device until physical testing.
