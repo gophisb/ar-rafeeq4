@@ -8,6 +8,7 @@ on:
       - design/home-premium-reference-2026-11-23
       - feat/rafeeq-prayer-source-unification-2026-12-01
       - feat/rafeeq-home-widget-lockscreen-2026-12-01
+      - feat/rafeeq-adhan-controls-reliability-2026-12-01
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Verify Mihrab prayer source and native widget integration
+      - name: Verify Mihrab source, widget surfaces, and adhan controls
         run: npm run test:prayer-bundle
 
       - name: Prepare web assets
