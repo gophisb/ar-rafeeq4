@@ -320,8 +320,12 @@
     if (location) {
       setText('home-location', location.source === 'gps' ? 'موقعك عبر GPS' : (location.name || '—'));
     }
-    if (location && window.RafeeqPrayerTimes) refresh();
-    else {
+    if (location && window.RafeeqPrayerTimes) {
+      if (window.RafeeqNativeNotifications && typeof window.RafeeqNativeNotifications.refreshFromApp === 'function') {
+        window.RafeeqNativeNotifications.refreshFromApp().catch(error => console.warn('تعذر تحديث أداة الصلاة.', error));
+      }
+      refresh();
+    } else {
       setText('home-current-time', formatClock(new Date()));
       setText('home-hijri-date', formatHijri(new Date()));
       setText('home-next-prayer', 'محرك الصلاة غير متاح');

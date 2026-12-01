@@ -28,6 +28,12 @@
     return capacitor.Plugins && capacitor.Plugins.RafeeqAdhan ? capacitor.Plugins.RafeeqAdhan : null;
   }
 
+  function prayerSurfacePlugin() {
+    const capacitor = window.Capacitor;
+    if (!capacitor || (typeof capacitor.isNativePlatform === 'function' && !capacitor.isNativePlatform())) return null;
+    return capacitor.Plugins && capacitor.Plugins.RafeeqPrayerWidget ? capacitor.Plugins.RafeeqPrayerWidget : null;
+  }
+
   function enabled() {
     try { return localStorage.getItem(ADHAN_KEY) === 'true'; } catch (_) { return false; }
   }
@@ -100,6 +106,41 @@
     });
   }
 
+  function buildPrayerSurfaceSchedule(location) {
+    if (!location || !window.RafeeqPrayerTimes) return [];
+    const now = new Date();
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const entries = [];
+    for (const day of [new Date(now), tomorrow]) {
+      const times = window.RafeeqPrayerTimes.calculate(day, location);
+      for (const key of PRAYER_KEYS) {
+        const minutes = numericMinutes(times, key);
+        if (minutes === null) continue;
+        const at = dateAt(day, minutes);
+        if (at.getTime() > now.getTime() + 5000) {
+          entries.push({ title: PRAYER_NAMES[key], at: at.getTime() });
+        }
+      }
+    }
+    return entries.sort((a, b) => a.at - b.at);
+  }
+
+  let lastSurfaceSignature = '';
+  async function updatePrayerSurfaces(location, force = false) {
+    const surface = prayerSurfacePlugin();
+    if (!surface || typeof surface.updateSchedule !== 'function') return;
+    try {
+      const prayers = buildPrayerSurfaceSchedule(location);
+      const signature = JSON.stringify(prayers);
+      if (!force && signature === lastSurfaceSignature) return;
+      await surface.updateSchedule({ prayers });
+      lastSurfaceSignature = signature;
+    } catch (error) {
+      console.warn('تعذر تحديث أداة الصلاة أو إشعار شاشة القفل.', error);
+    }
+  }
+
   async function requestPermissionSafe(plugin) {
     try {
       const permission = await plugin.requestPermissions();
@@ -111,6 +152,7 @@
   }
 
   async function schedule(location, todayTimes, force = false) {
+    await updatePrayerSurfaces(location, force);
     const plugin = nativePlugin();
     if (!plugin) return { native: false, scheduled: 0 };
     if (!enabled()) {

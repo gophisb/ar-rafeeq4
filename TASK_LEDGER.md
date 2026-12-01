@@ -57,3 +57,17 @@ RAECS uses explicit task IDs to keep agent work bounded and auditable.
 - **Risk:** HIGH — prayer-time correctness and background scheduling.
 - **Rollback:** revert this task's commits on its isolated branch only; never modify `main` or merge PR #22 as part of this task.
 - **Status:** TESTED for automated adapter tests, Android build, APK v2 signature, and RAECS gate. Real-device timing comparison, widget/lock-screen behavior, and background delivery remain unverified; PROVEN is not claimed.
+
+
+| RAFEEQ-NEXT-PRAYER-SURFACES-001 | Add native Android next-prayer home widget and lock-screen countdown | TESTED (CI); real-device verification pending | agent | PR #24; Android build #42 PASS; RAECS #619 PASS; integration test PASS; APK v2 signature PASS; SHA-256 0e92a48297af9239587ed7ea0421c605aea30111ebab48ade4066d3f8f70439b |
+
+## RAFEEQ-NEXT-PRAYER-SURFACES-001 Contract
+
+- **Objective:** Display the next prayer on the Android home screen and lock screen using only the canonical Mihrab Algeria schedule from RAFEEQ-PRAYER-SOURCE-001.
+- **Allowed files:** `scripts/android/RafeeqPrayerWidgetPlugin.java`, `scripts/android/RafeeqPrayerWidgetProvider.java`, `scripts/android/RafeeqPrayerWidgetReceiver.java`, `scripts/android/RafeeqAdhanBootReceiver.java`, `scripts/android/res/layout/rafeeq_prayer_widget.xml`, `scripts/android/res/drawable/rafeeq_prayer_widget_bg.xml`, `scripts/android/res/xml/rafeeq_prayer_widget_info.xml`, `scripts/install-android-adhan.mjs`, `js/native-notifications.js`, `pages/home.js`, `sw.js`, `package.json`, `scripts/test-rafeeq-widget-install.cjs`, the Android build workflow trigger, this ledger, project state, and task OPLOG.
+- **Protected:** Qibla HTML/JS and compass; Mihrab engine/adapter; existing native adhan playback plugin/service and adhan audio; Quran, Tafsir, Azkar, Nawawi and other content; app identity; dependency set; governance constitution, policy, and invariants.
+- **Acceptance:** (1) real Android home-screen widget is registered; (2) widget displays next prayer, time, and native countdown; (3) lock-screen notification is ongoing, silent, public-visibility, and has countdown; (4) both surfaces use the canonical two-day Mihrab schedule and remain independent of adhan toggle; (5) transitions and boot refresh are wired; (6) integration test, Android build, APK signature, and RAECS pass.
+- **Verification:** `npm run test:prayer-bundle`; GitHub Actions Android build; RAECS gate; changed-file scope review. Real-device placement, lock-screen visibility, countdown, notification permissions, and reboot tests remain mandatory before PROVEN.
+- **Risk:** HIGH — Android launcher/notification lifecycle and background scheduling.
+- **Rollback:** revert this task's commits on its isolated branch only; never modify `main` or merge PR #23 as part of this task.
+- **Status:** TESTED for static integration checks, Android build, APK v2 signature, and RAECS. Device behavior remains unverified; PROVEN is not claimed.
