@@ -123,8 +123,24 @@ public class RafeeqPrayerWidgetProvider extends AppWidgetProvider {
         }
     }
 
+    private static String currentDateKey() {
+        return new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+                .format(new java.util.Date());
+    }
+
+    private static JSONObject currentDayTimes(JSONObject display) {
+        String today = currentDateKey();
+        if (today.equals(display.optString("dateKey", ""))) {
+            return display.optJSONObject("times");
+        }
+        if (today.equals(display.optString("tomorrowDateKey", ""))) {
+            return display.optJSONObject("tomorrowTimes");
+        }
+        return null;
+    }
+
     private static String displayTime(JSONObject display, String key) {
-        JSONObject times = display.optJSONObject("times");
+        JSONObject times = currentDayTimes(display);
         return times == null ? "--:--" : times.optString(key, "--:--");
     }
 

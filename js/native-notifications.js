@@ -126,10 +126,15 @@
     return entries.sort((a, b) => a.at - b.at);
   }
 
-  function buildPrayerSurfaceDisplay(location) {
-    const now = new Date();
-    const times = window.RafeeqPrayerTimes.calculate(now, location);
-    const keys = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  function localDateKey(date) {
+    return [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      String(date.getDate()).padStart(2, '0')
+    ].join('-');
+  }
+
+  function formatDisplayTimes(times, keys) {
     const formatted = {};
     for (const key of keys) {
       const value = times && times.formatted && times.formatted[key];
@@ -138,6 +143,16 @@
       }
       formatted[key] = value;
     }
+    return formatted;
+  }
+
+  function buildPrayerSurfaceDisplay(location) {
+    const now = new Date();
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const keys = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    const times = window.RafeeqPrayerTimes.calculate(now, location);
+    const tomorrowTimes = window.RafeeqPrayerTimes.calculate(tomorrow, location);
 
     let hijriDate = 'التاريخ الهجري غير متاح';
     try {
@@ -152,7 +167,10 @@
         day: 'numeric', month: 'long', year: 'numeric'
       }).format(now),
       hijriDate,
-      times: formatted
+      dateKey: localDateKey(now),
+      tomorrowDateKey: localDateKey(tomorrow),
+      times: formatDisplayTimes(times, keys),
+      tomorrowTimes: formatDisplayTimes(tomorrowTimes, keys)
     };
   }
 

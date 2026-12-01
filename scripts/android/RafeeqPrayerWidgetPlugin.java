@@ -30,8 +30,13 @@ public class RafeeqPrayerWidgetPlugin extends Plugin {
         }
 
         JSONObject suppliedTimes = suppliedDisplay.optJSONObject("times");
-        if (suppliedTimes == null) {
-            call.reject("display.times is required");
+        JSONObject suppliedTomorrowTimes = suppliedDisplay.optJSONObject("tomorrowTimes");
+        String dateKey = suppliedDisplay.optString("dateKey", "");
+        String tomorrowDateKey = suppliedDisplay.optString("tomorrowDateKey", "");
+        if (suppliedTimes == null || suppliedTomorrowTimes == null
+                || !dateKey.matches("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+                || !tomorrowDateKey.matches("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")) {
+            call.reject("display requires dated today and tomorrow prayer times");
             return;
         }
 
@@ -39,21 +44,26 @@ public class RafeeqPrayerWidgetPlugin extends Plugin {
         JSONArray safe = new JSONArray();
         long now = System.currentTimeMillis();
         try {
+            JSONObject times = new JSONObject();
+            JSONObject tomorrowTimes = new JSONObject();
             for (String key : PRAYER_KEYS) {
                 String value = suppliedTimes.optString(key, "");
-                if (!value.matches("^[0-9]{2}:[0-9]{2}$")) {
-                    call.reject("invalid display time: " + key);
+                String tomorrowValue = suppliedTomorrowTimes.optString(key, "");
+                if (!value.matches("^[0-9]{2}:[0-9]{2}$")
+                        || !tomorrowValue.matches("^[0-9]{2}:[0-9]{2}$")) {
+                    call.reject("invalid dated display time: " + key);
                     return;
                 }
-                safeDisplay.put(key, value);
+                times.put(key, value);
+                tomorrowTimes.put(key, tomorrowValue);
             }
-            JSONObject times = new JSONObject();
-            for (String key : PRAYER_KEYS) times.put(key, safeDisplay.getString(key));
-            safeDisplay = new JSONObject();
             safeDisplay.put("city", suppliedDisplay.optString("city", "الجزائر"));
             safeDisplay.put("gregorianDate", suppliedDisplay.optString("gregorianDate", "—"));
             safeDisplay.put("hijriDate", suppliedDisplay.optString("hijriDate", "التاريخ الهجري غير متاح"));
+            safeDisplay.put("dateKey", dateKey);
+            safeDisplay.put("tomorrowDateKey", tomorrowDateKey);
             safeDisplay.put("times", times);
+            safeDisplay.put("tomorrowTimes", tomorrowTimes);
 
             for (int i = 0; i < supplied.length(); i++) {
                 JSONObject item = supplied.optJSONObject(i);

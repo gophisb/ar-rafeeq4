@@ -24,7 +24,8 @@ assert.match(installer, /rafeeq_prayer_widget_info/);
 assert.match(installer, /android\.appwidget\.action\.APPWIDGET_UPDATE/);
 assert.match(plugin, /updateSchedule/);
 assert.match(plugin, /RafeeqPrayerWidgetProvider\.refreshAll/);
-assert.match(plugin, /display\.times is required/);
+assert.match(plugin, /dated today and tomorrow prayer times/);
+assert.match(plugin, /tomorrowTimes/);
 assert.match(plugin, /DISPLAY_KEY/);
 assert.ok(provider.includes('import android.appwidget.AppWidgetManager;'));
 assert.ok(!provider.includes('import android.app.AppWidgetManager;'));
@@ -47,6 +48,8 @@ for (const key of ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']) {
 assert.match(provider, /widget_hijri/);
 assert.match(provider, /ISLAMIC_UMALQURA/);
 assert.match(provider, /currentGregorianDate/);
+assert.match(provider, /currentDayTimes/);
+assert.match(nativeBridge, /tomorrowDateKey/);
 assert.match(provider, /midnight\.getTimeInMillis/);
 assert.match(provider, /widget_gregorian/);
 assert.match(provider, /rafeeq_prayer_widget_active/);
