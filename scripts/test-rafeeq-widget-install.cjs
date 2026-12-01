@@ -27,6 +27,8 @@ assert.match(plugin, /RafeeqPrayerWidgetProvider\.refreshAll/);
 assert.match(provider, /setChronometerCountDown/);
 assert.match(provider, /setUsesChronometer\(true\)/);
 assert.match(provider, /Notification\.VISIBILITY_PUBLIC/);
+assert.match(provider, /channel\.setSound\(null, null\)/);
+assert.match(provider, /channel\.enableVibration\(false\)/);
 assert.match(provider, /setOngoing\(true\)/);
 assert.match(provider, /setExactAndAllowWhileIdle/);
 assert.match(receiver, /refreshAll/);
