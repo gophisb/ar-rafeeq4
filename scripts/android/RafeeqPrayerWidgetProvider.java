@@ -126,6 +126,9 @@ public class RafeeqPrayerWidgetProvider extends AppWidgetProvider {
             channel.setDescription("عرض الصلاة القادمة والعد التنازلي على شاشة القفل");
             channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             channel.setShowBadge(false);
+            channel.setSound(null, null);
+            channel.enableVibration(false);
+            channel.enableLights(false);
             manager.createNotificationChannel(channel);
         }
 
