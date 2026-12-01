@@ -83,24 +83,13 @@
     const keyNow = dateKey(now);
     if (!dailyTimes || calculationDateKey !== keyNow) {
       try {
-        if (window.RafeeqAlgeriaPrayer && typeof window.RafeeqAlgeriaPrayer.calculate === 'function') {
-          try {
-            dailyTimes = window.RafeeqAlgeriaPrayer.calculate(now, location);
-            const distance = Number.isFinite(dailyTimes.distanceKm) ? ` (تبعد ${dailyTimes.distanceKm.toFixed(1)} كم)` : '';
-            const placeName = dailyTimes.referencePlace || 'المدينة المرجعية';
-            const certification = dailyTimes.status === 'certified'
-              ? `مطابقة الرزنامة الرسمية موثقة حتى ${dailyTimes.certifiedUntil || 'نهاية الفترة المعتمدة'}.`
-              : `تنبيه: هذا التاريخ خارج فترة المطابقة الرسمية الموثقة (${dailyTimes.certifiedFrom || 'غير محدد'} إلى ${dailyTimes.certifiedUntil || 'غير محدد'})؛ الحساب فلكي وليس شهادة مطابقة لهذا اليوم.`;
-            if (locationStatus) locationStatus.textContent = `المصدر: mihrab-methods للرزنامة الجزائرية. المدينة المرجعية: ${placeName}${distance}. ${certification}`;
-          } catch (engineError) {
-            console.error('Certified Algeria prayer engine failed; using existing local engine with a warning.', engineError);
-            dailyTimes = PrayerEngine.calculate(now, location, PrayerEngine.DEFAULT_SETTINGS);
-            if (locationStatus) locationStatus.textContent = 'تحذير: تعذر محرك المواقيت الجزائري الموثق؛ استُخدم الحساب المحلي الاحتياطي، ولم تثبت مطابقته للرزنامة الرسمية.';
-          }
-        } else {
-          dailyTimes = PrayerEngine.calculate(now, location, PrayerEngine.DEFAULT_SETTINGS);
-          if (locationStatus) locationStatus.textContent = 'تحذير: حزمة المواقيت الجزائرية غير متاحة؛ استُخدم الحساب المحلي الاحتياطي غير الموثق.';
-        }
+        dailyTimes = window.RafeeqPrayerTimes.calculate(now, location);
+        const distance = Number.isFinite(dailyTimes.distanceKm) ? ` (تبعد ${dailyTimes.distanceKm.toFixed(1)} كم)` : '';
+        const placeName = dailyTimes.referencePlace || 'المدينة المرجعية';
+        const certification = dailyTimes.status === 'certified'
+          ? `مطابقة الرزنامة الرسمية موثقة حتى ${dailyTimes.certifiedUntil || 'نهاية الفترة المعتمدة'}.`
+          : `تنبيه: هذا التاريخ خارج فترة المطابقة الرسمية الموثقة (${dailyTimes.certifiedFrom || 'غير محدد'} إلى ${dailyTimes.certifiedUntil || 'غير محدد'})؛ الحساب فلكي وليس شهادة مطابقة لهذا اليوم.`;
+        if (locationStatus) locationStatus.textContent = `المصدر: mihrab-methods للرزنامة الجزائرية. المدينة المرجعية: ${placeName}${distance}. ${certification}`;
         calculationDateKey = keyNow;
         renderTimes();
         if (window.RafeeqNativeNotifications) {
@@ -137,16 +126,11 @@
     currentTime.textContent = now.toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
     const times = calculateDay(now);
     if (!times) return;
-    let next = PrayerEngine.getNextPrayer(times);
-    if (!next || next.minutesRemaining <= 0 || dateKey(now) !== calculationDateKey) {
-      dailyTimes = null;
-      const recalculated = calculateDay(now);
-      next = recalculated ? PrayerEngine.getNextPrayer(recalculated) : null;
-    }
+    const next = window.RafeeqPrayerTimes.getNextPrayer(now, location, times);
     if (next) {
       nextName.textContent = next.title || '—';
       nextTime.textContent = `${next.formatted || '—'}${next.tomorrow ? ' — غدًا' : ''}`;
-      countdown.textContent = PrayerEngine.formatCountdown(next.minutesRemaining);
+      countdown.textContent = RafeeqPrayerTimes.formatCountdown(next.minutesRemaining);
     } else {
       nextName.textContent = '—';
       nextTime.textContent = '—';
