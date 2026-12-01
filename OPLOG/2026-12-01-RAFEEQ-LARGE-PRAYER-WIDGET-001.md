@@ -32,6 +32,9 @@ Expand the existing Android home-screen prayer widget into a large daily prayer 
 - No changes to Qibla, Quran, Tafsir, Azkar, Nawawi, package identity, dependencies, or governance policy/invariants.
 - Main and the three existing feature PRs remain untouched.
 
+## Baseline integrity checkpoint
+- The final feature commit tree is based on the exact PR #25 head tree (`06296d18521ff3d6ca1d623856c4355fcc387c32`); the PR #23/#24/#25 source files remain present and inherited.
+
 ## Verification
 - Pending GitHub Actions test, Android build, APK signature, and RAECS results.
 - Physical-device validation is mandatory before PROVEN: add widget from launcher, inspect full/compact resize, verify all displayed times against the app, change location, cross midnight, and verify widget refresh.
