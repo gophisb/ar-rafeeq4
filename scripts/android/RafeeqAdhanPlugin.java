@@ -58,9 +58,17 @@ public class RafeeqAdhanPlugin extends Plugin {
 
     private static void cancelStoredAlarms(Context context, AlarmManager manager, SharedPreferences prefs) {
         for (String key : prefs.getAll().keySet()) {
-            if (!key.startsWith(TIME_PREFIX)) continue;
             try {
-                int id = Integer.parseInt(key.substring(TIME_PREFIX.length()));
+                int id;
+                if (key.startsWith(TIME_PREFIX)) {
+                    id = Integer.parseInt(key.substring(TIME_PREFIX.length()));
+                } else if (key.startsWith(TITLE_PREFIX)) {
+                    String suffix = key.substring(TITLE_PREFIX.length());
+                    if (!suffix.matches("[0-9]+")) continue;
+                    id = Integer.parseInt(suffix);
+                } else {
+                    continue;
+                }
                 String title = prefs.getString(TITLE_PREFIX + id, "حان وقت الصلاة");
                 manager.cancel(alarmPendingIntent(context, id, title));
             } catch (Exception ignored) {}
