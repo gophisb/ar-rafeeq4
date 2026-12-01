@@ -1,7 +1,7 @@
 package com.gophisb.arrafeeq4;
 
 import android.app.AlarmManager;
-import android.app.AppWidgetManager;
+import android.appwidget.AppWidgetManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
