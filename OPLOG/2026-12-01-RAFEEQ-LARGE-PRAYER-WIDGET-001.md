@@ -38,7 +38,13 @@ Expand the existing Android home-screen prayer widget into a large daily prayer 
 - The final feature commit tree is based on the exact PR #25 head tree (`06296d18521ff3d6ca1d623856c4355fcc387c32`); the PR #23/#24/#25 source files remain present and inherited.
 
 ## Verification
-- Pending GitHub Actions test, Android build, APK signature, and RAECS results.
+- Mihrab/widget/adhan regression test step: PASS (workflow run 46728128047).
+- Android Gradle build: PASS; BUILD SUCCESSFUL.
+- APK v2 signature verification: PASS.
+- APK SHA-256: `79878b1e05ff09a6201087712dbdeaf58271f0c6445f92b5d2ff38db42e2842a`.
+- Artifact ID: `15530028765`; size 32,994,212 bytes.
+- RAECS Governance Gate: PASS (run 46728138554).
+- Physical-device widget placement, resizing, date rollover, and display accuracy: NOT YET TESTED.
 - Physical-device validation is mandatory before PROVEN: add widget from launcher, inspect full/compact resize, verify all displayed times against the app, change location, cross midnight, and verify widget refresh.
 - Lock-screen countdown and adhan behavior remain subject to their separate real-device acceptance checks.
 
