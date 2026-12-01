@@ -43,3 +43,17 @@ RAECS uses explicit task IDs to keep agent work bounded and auditable.
 - **Verification required:** CSS selector-to-DOM audit; `git diff --check`; Android web asset preparation and APK build/signature verification; visual review on an Android device.
 - **Current evidence:** CSS selector audit found 34 selectors and no missing home-page classes; HTML, JS, Service Worker, and Android workflow match the selected base branch. Governance gate passed. Android build and device visual review remain pending.
 - **Rollback:** revert the single `styles.css` change from PR #22.
+
+
+| RAFEEQ-PRAYER-SOURCE-001 | Unify home, prayer-page, Ramadan, and native schedule times on the bundled Mihrab Algeria method | IMPLEMENTED; automated verification in progress | agent | PR #23; CI runs #29 and #589 in progress |
+
+## RAFEEQ-PRAYER-SOURCE-001 Contract
+
+- **Objective:** Make the bundled `mihrab-methods/algeria` engine the single source for the home-page next prayer, prayer-page next prayer, Ramadan timing inputs, and native notification scheduling for today and tomorrow.
+- **Allowed files:** `js/rafeeq-prayer-times.js`, `pages/home.js`, `pages/prayer.js`, `js/native-notifications.js`, `index.html`, `sw.js`, `package.json`, `scripts/test-rafeeq-prayer-times.cjs`, the Android build workflow trigger, this ledger, project state, and a task OPLOG.
+- **Protected:** Qibla HTML/JS and compass logic; Quran, Tafsir, Azkar, Nawawi and audio data; app identity; dependency set; governance constitution, policy, and invariants; native adhan playback implementation in this phase.
+- **Acceptance:** (1) all affected consumers use the validated Mihrab adapter; (2) tomorrow Fajr is calculated from tomorrow's Mihrab data; (3) missing Mihrab engine fails closed without generic-engine substitution; (4) automated regression test passes; (5) offline shell includes the adapter; (6) Android build and APK signature checks pass; (7) RAECS gate passes.
+- **Verification:** `npm run test:prayer-bundle`; GitHub Actions Android build; RAECS release gate; changed-file scope review. Real-device comparison and alarm delivery remain separate manual gates.
+- **Risk:** HIGH — prayer-time correctness and background scheduling.
+- **Rollback:** revert this task's commits on its isolated branch only; never modify `main` or merge PR #22 as part of this task.
+- **Status:** IMPLEMENTED; TESTED/PROVEN not claimed until CI and device evidence are complete.
