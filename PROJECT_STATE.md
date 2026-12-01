@@ -103,3 +103,14 @@ Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201
 - CI: Android build #45 PASS; adhan/widget/prayer regression tests PASS; APK v2 signature PASS; RAECS run #637 PASS.
 - APK: 35 MB; SHA-256 `fc9443e27e6bc4b283198164cce215732413586d95dc6a8f3e15d055014798f6`; artifact ID `15458668236`.
 - Runtime: no claim of actual audio playback, volume-key response, stop action, or reboot restore on the user's device until physical testing.
+
+
+## Active scoped task — RAFEEQ-ADHAN-EXACT-ALARM-RESTORE-001
+
+- Status: TESTED (CI); real-device verification after exact-alarm permission grant remains pending.
+- Branch: \`fix/rafeeq-adhan-permission-restore-2026-12-01\`; draft PR targets the adhan-reliability branch.
+- Base: \`06296d18521ff3d6ca1d623856c4355fcc387c32\`.
+- Finding: the installer manifest registers Android's exact-alarm permission-state-changed broadcast, but the boot receiver previously ignored that action.
+- Scope: handle that existing broadcast by invoking the already-persisted exact-alarm restoration path; add a regression assertion and workflow trigger.
+- Protected: adhan audio/playback implementation, prayer calculations, qibla, Quran/content, dependencies, app identity, governance policy/invariants.
+- Device verification after granting exact-alarm permission remains pending.

@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 global.window = globalThis;
 require('../vendor/mihrab-algeria.js');
@@ -20,6 +22,13 @@ for (const key of ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']) {
   assert.match(result.formatted[key], /^[0-9]{2}:[0-9]{2}$/, key + ' must be HH:MM');
   assert.ok(Number.isInteger(result.minutes[key]), key + ' must expose integer minutes');
 }
+
+const adhanBootReceiver = fs.readFileSync(
+  path.join(__dirname, 'android/RafeeqAdhanBootReceiver.java'),
+  'utf8'
+);
+assert.match(adhanBootReceiver, /SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED/);
+assert.match(adhanBootReceiver, /RafeeqAdhanPlugin\.restoreScheduledAlarms/);
 
 console.log(JSON.stringify({
   status: result.status,
