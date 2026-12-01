@@ -70,11 +70,17 @@
   }
 
   function calculate(now) {
-    if (!location || !window.PrayerEngine) return null;
+    if (!location || !window.RafeeqPrayerTimes) return null;
     const key = dateKey(now);
     if (!dailyTimes || calculationDateKey !== key) {
-      dailyTimes = PrayerEngine.calculate(now, location, PrayerEngine.DEFAULT_SETTINGS);
-      calculationDateKey = key;
+      try {
+        dailyTimes = RafeeqPrayerTimes.calculate(now, location);
+        calculationDateKey = key;
+      } catch (error) {
+        dailyTimes = null;
+        calculationDateKey = key;
+        console.error('Algeria Mihrab prayer calculation failed on the home page.', error);
+      }
     }
     return dailyTimes;
   }
@@ -122,7 +128,7 @@
       const imsakOffset = 10;
       const todayImsak = Number(times.minutes.fajr) - imsakOffset;
       const todayIftar = Number(times.minutes.maghrib);
-      const tomorrow = PrayerEngine.calculateTomorrow(now, location, PrayerEngine.DEFAULT_SETTINGS);
+      const tomorrow = RafeeqPrayerTimes.calculateTomorrow(now, location);
       const tomorrowImsak = Number(tomorrow?.minutes?.fajr) - imsakOffset;
       ramadanTimes = { todayImsak, todayIftar, tomorrowImsak };
       ramadanDateKey = key;
@@ -161,17 +167,13 @@
     setText('home-hijri-date', formatHijri(now));
     const times = calculate(now);
     updateRamadan(now, times);
-    if (!times || !window.PrayerEngine) {
+    if (!times || !window.RafeeqPrayerTimes) {
       setText('home-next-prayer', 'تعذر الحساب');
       setText('home-next-prayer-time', '--:--');
       setText('home-prayer-countdown', '--:--:--');
       return;
     }
-    let next = PrayerEngine.getNextPrayer(times);
-    if (!next || next.minutesRemaining <= 0 || calculationDateKey !== dateKey(now)) {
-      dailyTimes = null;
-      next = PrayerEngine.getNextPrayer(calculate(now));
-    }
+    let next = RafeeqPrayerTimes.getNextPrayer(now, location, times);
     if (!next) {
       setText('home-next-prayer', 'لا توجد صلاة قادمة');
       setText('home-next-prayer-time', '--:--');
@@ -180,7 +182,7 @@
     }
     setText('home-next-prayer', next.title || names[next.name] || 'الصلاة القادمة');
     setText('home-next-prayer-time', `${next.formatted || '--:--'}${next.tomorrow ? ' — غدًا' : ''}`);
-    setText('home-prayer-countdown', PrayerEngine.formatCountdown(next.minutesRemaining));
+    setText('home-prayer-countdown', RafeeqPrayerTimes.formatCountdown(next.minutesRemaining));
   }
 
   function refresh() {
@@ -318,7 +320,7 @@
     if (location) {
       setText('home-location', location.source === 'gps' ? 'موقعك عبر GPS' : (location.name || '—'));
     }
-    if (location && window.PrayerEngine) refresh();
+    if (location && window.RafeeqPrayerTimes) refresh();
     else {
       setText('home-current-time', formatClock(new Date()));
       setText('home-hijri-date', formatHijri(new Date()));

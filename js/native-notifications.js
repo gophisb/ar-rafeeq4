@@ -70,11 +70,18 @@
   }
 
   function buildNotifications(location, todayTimes, exact = true) {
-    if (!location || !todayTimes || !window.PrayerEngine || typeof window.PrayerEngine.calculate !== 'function') return [];
+    if (!location || !window.RafeeqPrayerTimes) return [];
     const now = new Date();
-    const days = [new Date(now), new Date(now.getTime() + 86400000)];
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const days = [new Date(now), tomorrow];
     return days.flatMap((day, dayOffset) => {
-      const times = dayOffset === 0 ? todayTimes : window.PrayerEngine.calculate(day, location, window.PrayerEngine.DEFAULT_SETTINGS);
+      let times;
+      try { times = window.RafeeqPrayerTimes.calculate(day, location); }
+      catch (error) {
+        console.warn('تعذر حساب مواقيت الجدولة بمحرك محراب الجزائر.', error);
+        return [];
+      }
       return PRAYER_KEYS.map((key, index) => {
         const minutes = numericMinutes(times, key);
         if (minutes === null) return null;
@@ -168,8 +175,10 @@
   async function refreshFromApp() {
     lastSignature = '';
     const location = window.LocationManager && window.LocationManager.getCurrent ? window.LocationManager.getCurrent() : null;
-    if (!location || !window.PrayerEngine || typeof window.PrayerEngine.calculate !== 'function') return;
-    const times = window.PrayerEngine.calculate(new Date(), location, window.PrayerEngine.DEFAULT_SETTINGS);
+    if (!location || !window.RafeeqPrayerTimes) return;
+    let times;
+    try { times = window.RafeeqPrayerTimes.calculate(new Date(), location); }
+    catch (error) { console.warn('تعذر تحديث الجدولة: محرك محراب الجزائر غير متاح.', error); return; }
     return schedule(location, times, true);
   }
 
