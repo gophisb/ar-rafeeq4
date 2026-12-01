@@ -21,8 +21,13 @@ and the PR #25 implementation documents restoration after exact-alarm permission
 No changes to adhan audio, MediaPlayer service, alarm persistence format, prayer calculations, widget, lock-screen countdown, Qibla, Quran/content, dependencies, package identity, or governance policy/invariants.
 
 ## Verification
-Pending CI test, Android build, APK signature, and RAECS.
-Real-device validation after granting exact-alarm permission remains mandatory.
+- Prayer bundle + exact-alarm restore regression test: PASS (workflow run 46727826630).
+- Android Gradle build: PASS; BUILD SUCCESSFUL.
+- APK v2 signature verification: PASS.
+- APK SHA-256: `60bce2154914697da50ab9fcef4d3248548b97b8a64b3b2143cb2604b72f637c`.
+- Artifact ID: `15533010721`; size 32,987,331 bytes.
+- RAECS Governance Gate: PASS (run 46727846488).
+- Real-device validation after granting exact-alarm permission remains mandatory.
 
 ## Rollback
 Revert this task's commit on its feature branch only.

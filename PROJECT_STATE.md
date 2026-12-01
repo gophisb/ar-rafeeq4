@@ -107,7 +107,7 @@ Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201
 
 ## Active scoped task — RAFEEQ-ADHAN-EXACT-ALARM-RESTORE-001
 
-- Status: IMPLEMENTED; automated verification and Android build pending.
+- Status: TESTED (CI); real-device verification after exact-alarm permission grant remains pending.
 - Branch: \`fix/rafeeq-adhan-permission-restore-2026-12-01\`; draft PR targets the adhan-reliability branch.
 - Base: \`06296d18521ff3d6ca1d623856c4355fcc387c32\`.
 - Finding: the installer manifest registers Android's exact-alarm permission-state-changed broadcast, but the boot receiver previously ignored that action.
