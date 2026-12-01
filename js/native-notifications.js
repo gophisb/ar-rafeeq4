@@ -127,13 +127,13 @@
   }
 
   let lastSurfaceSignature = '';
-  async function updatePrayerSurfaces(location) {
+  async function updatePrayerSurfaces(location, force = false) {
     const surface = prayerSurfacePlugin();
     if (!surface || typeof surface.updateSchedule !== 'function') return;
     try {
       const prayers = buildPrayerSurfaceSchedule(location);
       const signature = JSON.stringify(prayers);
-      if (signature === lastSurfaceSignature) return;
+      if (!force && signature === lastSurfaceSignature) return;
       await surface.updateSchedule({ prayers });
       lastSurfaceSignature = signature;
     } catch (error) {
@@ -152,7 +152,7 @@
   }
 
   async function schedule(location, todayTimes, force = false) {
-    await updatePrayerSurfaces(location);
+    await updatePrayerSurfaces(location, force);
     const plugin = nativePlugin();
     if (!plugin) return { native: false, scheduled: 0 };
     if (!enabled()) {
