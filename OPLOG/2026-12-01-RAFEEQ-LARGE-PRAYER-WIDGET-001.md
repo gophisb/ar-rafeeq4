@@ -21,6 +21,7 @@ Expand the existing Android home-screen prayer widget into a large daily prayer 
 - Extend the existing widget data contract with a validated display payload and prayer keys.
 - Persist display metadata and all six validated times in the existing widget SharedPreferences.
 - Use Android TextClock for the live clock and Chronometer for the native countdown.
+- Refresh the widget at local midnight as well as after the next prayer transition; render current Gregorian and Umm al-Qura Hijri dates natively.
 - Add gold active-prayer and neutral prayer-cell drawables.
 - Increase the widget's minimum footprint and retain horizontal/vertical resizing.
 - Bump the Service Worker cache to v30 and add the new branch to the Android build workflow trigger.

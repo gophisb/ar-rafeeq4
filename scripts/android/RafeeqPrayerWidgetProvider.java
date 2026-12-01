@@ -17,6 +17,8 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.widget.RemoteViews;
 import android.text.format.DateFormat;
+import android.icu.util.IslamicCalendar;
+import android.icu.util.ULocale;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -100,6 +102,27 @@ public class RafeeqPrayerWidgetProvider extends AppWidgetProvider {
         return nearest;
     }
 
+
+    private static String currentGregorianDate() {
+        java.text.SimpleDateFormat formatter =
+                new java.text.SimpleDateFormat("d MMMM yyyy", new java.util.Locale("ar", "DZ"));
+        return formatter.format(new java.util.Date());
+    }
+
+    private static String currentHijriDate(String fallback) {
+        if (Build.VERSION.SDK_INT < 24) return fallback;
+        try {
+            IslamicCalendar calendar = new IslamicCalendar(new ULocale("ar"));
+            calendar.setCalculationType(IslamicCalendar.CalculationType.ISLAMIC_UMALQURA);
+            android.icu.text.SimpleDateFormat formatter =
+                    new android.icu.text.SimpleDateFormat("d MMMM yyyy 'هـ'", new ULocale("ar"));
+            formatter.setCalendar(calendar);
+            return formatter.format(new java.util.Date());
+        } catch (Exception ignored) {
+            return fallback;
+        }
+    }
+
     private static String displayTime(JSONObject display, String key) {
         JSONObject times = display.optJSONObject("times");
         return times == null ? "--:--" : times.optString(key, "--:--");
@@ -129,10 +152,9 @@ public class RafeeqPrayerWidgetProvider extends AppWidgetProvider {
 
         views.setTextViewText(R.id.widget_city,
                 display.optString("city", "الجزائر"));
-        views.setTextViewText(R.id.widget_gregorian,
-                display.optString("gregorianDate", "—"));
+        views.setTextViewText(R.id.widget_gregorian, currentGregorianDate());
         views.setTextViewText(R.id.widget_hijri,
-                display.optString("hijriDate", "التاريخ الهجري غير متاح"));
+                currentHijriDate(display.optString("hijriDate", "التاريخ الهجري غير متاح")));
         views.setTextViewText(R.id.widget_brand, "الرفيق الجزائري");
 
         setPrayerCell(views, display, "fajr", R.id.widget_fajr_name, R.id.widget_fajr_time, next);
@@ -234,7 +256,16 @@ public class RafeeqPrayerWidgetProvider extends AppWidgetProvider {
         if (manager == null) return;
         PendingIntent pending = nextRefreshIntent(context);
         manager.cancel(pending);
-        long triggerAt = Math.max(System.currentTimeMillis() + 1000L, at + 1000L);
+        java.util.Calendar midnight = java.util.Calendar.getInstance();
+        midnight.add(java.util.Calendar.DAY_OF_YEAR, 1);
+        midnight.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        midnight.set(java.util.Calendar.MINUTE, 0);
+        midnight.set(java.util.Calendar.SECOND, 2);
+        midnight.set(java.util.Calendar.MILLISECOND, 0);
+        long nextPrayerRefresh = at + 1000L;
+        long dateRefresh = midnight.getTimeInMillis();
+        long triggerAt = Math.max(System.currentTimeMillis() + 1000L,
+                Math.min(nextPrayerRefresh, dateRefresh));
         try {
             if (Build.VERSION.SDK_INT >= 23) {
                 manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pending);

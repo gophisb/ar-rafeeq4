@@ -45,6 +45,9 @@ for (const key of ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']) {
   assert.match(provider, new RegExp('"' + key + '"'));
 }
 assert.match(provider, /widget_hijri/);
+assert.match(provider, /ISLAMIC_UMALQURA/);
+assert.match(provider, /currentGregorianDate/);
+assert.match(provider, /midnight\.getTimeInMillis/);
 assert.match(provider, /widget_gregorian/);
 assert.match(provider, /rafeeq_prayer_widget_active/);
 assert.match(provider, /setChronometerCountDown/);
