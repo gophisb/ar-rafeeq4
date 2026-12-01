@@ -41,7 +41,7 @@ assert.match(nativeBridge, /RafeeqPrayerWidget/);
 assert.match(nativeBridge, /buildPrayerSurfaceSchedule/);
 assert.match(home, /RafeeqNativeNotifications\.refreshFromApp/);
 const scheduleBlock = nativeBridge.slice(nativeBridge.indexOf('async function schedule('), nativeBridge.indexOf('async function requestPermission()'));
-assert.ok(scheduleBlock.indexOf('await updatePrayerSurfaces(location)') < scheduleBlock.indexOf('if (!enabled())'),
+assert.ok(scheduleBlock.indexOf('await updatePrayerSurfaces(location, force)') < scheduleBlock.indexOf('if (!enabled())'),
   'widget and lock-screen surfaces must update independently of the adhan toggle');
 assert.match(serviceWorker, /rafeeq4-core-v28/);
 assert.match(workflow, /feat\/rafeeq-home-widget-lockscreen-2026-12-01/);
