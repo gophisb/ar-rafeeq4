@@ -2,7 +2,7 @@
   'use strict';
 
   const ADHAN_KEY = 'rafeeq.adhan.enabled.v1';
-  const CHANNEL_ID = 'rafeeq_adhan_v3';
+  const CHANNEL_ID = 'rafeeq_adhan_silent_v4';
   const BASE_ID = 41000;
   const PRAYER_NAMES = {
     fajr: 'الفجر',
@@ -58,10 +58,10 @@
         id: CHANNEL_ID,
         name: 'أوقات الصلاة',
         description: 'تنبيهات أوقات الصلاة والأذان المحلي',
-        sound: 'adhan_notification',
-        importance: 5,
+        sound: null,
+        importance: 3,
         visibility: 1,
-        vibration: true
+        vibration: false
       });
     } catch (error) {
       console.warn('تعذر إنشاء قناة الأذان؛ ستستمر الإشعارات بالقناة الافتراضية.', error);
@@ -99,7 +99,7 @@
           body: exact ? 'الرفيق — الأذان المحلي' : 'الرفيق — تنبيه وقت الصلاة',
           channelId: CHANNEL_ID,
           schedule: exact ? { at, allowWhileIdle: true, isExactNotification: true } : { at, allowWhileIdle: true },
-          sound: 'adhan_notification',
+          sound: null,
           smallIcon: 'ic_launcher'
         };
       }).filter(Boolean);
@@ -153,15 +153,17 @@
 
   async function schedule(location, todayTimes, force = false) {
     await updatePrayerSurfaces(location, force);
-    const plugin = nativePlugin();
-    if (!plugin) return { native: false, scheduled: 0 };
+    const notificationsPlugin = nativePlugin();
+    const playback = adhanPlaybackPlugin();
+    if (!notificationsPlugin && !playback) return { native: false, scheduled: 0 };
+
     if (!enabled()) {
-      await cancelManaged(plugin);
-      const playback = adhanPlaybackPlugin();
+      if (notificationsPlugin) await cancelManaged(notificationsPlugin);
       if (playback && typeof playback.cancel === 'function') await playback.cancel();
       lastSignature = '';
       return { native: true, scheduled: 0, disabled: true };
     }
+
     const signature = JSON.stringify({
       source: location && location.source,
       code: location && location.code,
@@ -171,40 +173,81 @@
       times: todayTimes && todayTimes.minutes
     });
     if (!force && signature === lastSignature) return { native: true, scheduled: 0, unchanged: true };
-    const permissionResult = await requestPermissionSafe(plugin);
-    if (!permissionResult.granted) return { native: true, scheduled: 0, denied: true };
-    await prepareChannel(plugin);
-    await cancelManaged(plugin);
+
     let notifications = buildNotifications(location, todayTimes, true);
     let exact = true;
-    try {
-      if (notifications.length) await plugin.schedule({ notifications });
-    } catch (error) {
-      console.warn('تعذر جدولة الأذان الدقيق؛ سيتم استخدام تنبيهات غير دقيقة.', error);
-      notifications = buildNotifications(location, todayTimes, false);
-      exact = false;
-      try {
-        if (notifications.length) await plugin.schedule({ notifications });
-      } catch (fallbackError) {
-        console.warn('فشلت جدولة التنبيهات الاحتياطية أيضًا.', fallbackError);
-        notifications = [];
+    let localScheduled = 0;
+    let permissionResult = { granted: false, permission: { display: 'unsupported' } };
+
+    if (notificationsPlugin) {
+      permissionResult = await requestPermissionSafe(notificationsPlugin);
+      await cancelManaged(notificationsPlugin);
+      if (permissionResult.granted) {
+        await prepareChannel(notificationsPlugin);
+        try {
+          if (notifications.length) await notificationsPlugin.schedule({ notifications });
+          localScheduled = notifications.length;
+        } catch (error) {
+          console.warn('تعذر جدولة تنبيهات النظام الدقيقة؛ سيتم استخدام تنبيهات غير دقيقة وصامتة.', error);
+          notifications = buildNotifications(location, todayTimes, false);
+          exact = false;
+          try {
+            if (notifications.length) await notificationsPlugin.schedule({ notifications });
+            localScheduled = notifications.length;
+          } catch (fallbackError) {
+            console.warn('فشلت جدولة تنبيهات النظام الاحتياطية أيضًا.', fallbackError);
+            localScheduled = 0;
+          }
+        }
+      } else {
+        console.warn('إذن الإشعارات غير ممنوح؛ ستظل جدولة تشغيل الأذان الأصلية مستقلة عن هذا الإذن.');
       }
     }
-    const playback = adhanPlaybackPlugin();
-    if (playback && typeof playback.schedule === 'function' && notifications.length) {
-      try {
-        await playback.schedule({
-          alarms: notifications.map((notification, index) => ({
-            id: index,
-            at: notification.schedule.at.getTime()
-          }))
-        });
-      } catch (error) {
-        console.warn('تعذر جدولة تشغيل الأذان الأصلي؛ ستظل تنبيهات النظام متاحة.', error);
+
+    let adhanScheduled = 0;
+    let exactAlarmPermissionRequired = false;
+    if (playback && typeof playback.schedule === 'function') {
+      let exactAlarmAllowed = true;
+      if (typeof playback.canScheduleExactAlarms === 'function') {
+        try {
+          const status = await playback.canScheduleExactAlarms();
+          exactAlarmAllowed = !!(status && status.allowed);
+        } catch (error) {
+          console.warn('تعذر التحقق من إذن المنبهات الدقيقة.', error);
+          exactAlarmAllowed = false;
+        }
+      }
+
+      if (!exactAlarmAllowed) {
+        exactAlarmPermissionRequired = true;
+      } else if (notifications.length) {
+        try {
+          const result = await playback.schedule({
+            alarms: notifications.map(notification => ({
+              id: notification.id,
+              at: notification.schedule.at.getTime(),
+              title: notification.title
+            }))
+          });
+          adhanScheduled = result && Number.isFinite(result.scheduled) ? result.scheduled : notifications.length;
+        } catch (error) {
+          exactAlarmPermissionRequired = String(error && error.message || error).includes('exact_alarm_permission_required');
+          console.warn('تعذر جدولة تشغيل الأذان الأصلي.', error);
+        }
+      } else if (typeof playback.cancel === 'function') {
+        await playback.cancel();
       }
     }
+
     lastSignature = signature;
-    return { native: true, scheduled: notifications.length, exact };
+    return {
+      native: true,
+      scheduled: adhanScheduled,
+      localNotificationsScheduled: localScheduled,
+      exact,
+      notificationsDenied: !!(notificationsPlugin && !permissionResult.granted),
+      exactAlarmPermissionRequired
+    };
   }
 
   async function requestPermission() {
@@ -212,6 +255,35 @@
     if (!plugin) return { native: false, display: 'unsupported' };
     const result = await requestPermissionSafe(plugin);
     return result.permission || { display: result.granted ? 'granted' : 'denied' };
+  }
+
+  async function requestAdhanPermissions() {
+    const notificationsPlugin = nativePlugin();
+    const notificationResult = notificationsPlugin
+      ? await requestPermissionSafe(notificationsPlugin)
+      : { granted: false, permission: { display: 'unsupported' } };
+    const playback = adhanPlaybackPlugin();
+    let exactAlarmAllowed = true;
+    let exactAlarmRequested = false;
+    if (playback && typeof playback.canScheduleExactAlarms === 'function') {
+      try {
+        const status = await playback.canScheduleExactAlarms();
+        exactAlarmAllowed = !!(status && status.allowed);
+        if (!exactAlarmAllowed && typeof playback.requestExactAlarmPermission === 'function') {
+          await playback.requestExactAlarmPermission();
+          exactAlarmRequested = true;
+        }
+      } catch (error) {
+        exactAlarmAllowed = false;
+        console.warn('تعذر طلب إذن المنبهات الدقيقة.', error);
+      }
+    }
+    return {
+      native: !!playback,
+      notificationsGranted: !!notificationResult.granted,
+      exactAlarmAllowed,
+      exactAlarmRequested
+    };
   }
 
   async function refreshFromApp() {
@@ -224,12 +296,24 @@
     return schedule(location, times, true);
   }
 
+  let lastResumeRefresh = 0;
+  function handleAppResume() {
+    if (document.hidden) return;
+    const now = Date.now();
+    if (now - lastResumeRefresh < 1500) return;
+    lastResumeRefresh = now;
+    refreshFromApp().catch(error => console.warn('Native adhan resume refresh failed', error));
+  }
+
+  document.addEventListener('visibilitychange', handleAppResume);
+  window.addEventListener('focus', handleAppResume);
   document.addEventListener('rafeeq:adhanChanged', () => { refreshFromApp().catch(error => console.warn('Native adhan refresh failed', error)); });
   document.addEventListener('rafeeq:locationChanged', () => { refreshFromApp().catch(error => console.warn('Native location refresh failed', error)); });
 
   window.RafeeqNativeNotifications = {
     schedule,
     requestPermission,
+    requestAdhanPermissions,
     refresh: () => { lastSignature = ''; },
     refreshFromApp
   };

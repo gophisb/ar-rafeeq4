@@ -73,7 +73,18 @@
         if (adhanStatus) adhanStatus.textContent = adhan.checked ? 'تم تفعيل الأذان المحلي وجدولة التنبيهات.' : 'تم إيقاف الأذان المحلي.';
         if (window.RafeeqNativeNotifications) {
           window.RafeeqNativeNotifications.refresh();
-          if (adhan.checked) await window.RafeeqNativeNotifications.requestPermission();
+          if (adhan.checked) {
+            const permissions = await window.RafeeqNativeNotifications.requestAdhanPermissions();
+            if (!permissions.native) {
+              if (adhanStatus) adhanStatus.textContent = 'التشغيل التلقائي الكامل متاح في تطبيق Android فقط.';
+            } else if (!permissions.exactAlarmAllowed) {
+              if (adhanStatus) adhanStatus.textContent = 'اسمح للرفيق بالمنبهات الدقيقة من إعدادات Android ثم ارجع إلى التطبيق لإكمال الجدولة.';
+            } else if (!permissions.notificationsGranted) {
+              if (adhanStatus) adhanStatus.textContent = 'تم السماح بجدولة الأذان؛ لكن عرض إشعار شاشة القفل يحتاج إذن الإشعارات.';
+            } else if (adhanStatus) {
+              adhanStatus.textContent = 'تم السماح بالمنبهات الدقيقة والإشعارات؛ الأذان الكامل سيعمل تلقائياً.';
+            }
+          }
         }
         document.dispatchEvent(new CustomEvent('rafeeq:adhanChanged', { detail: { enabled: adhan.checked } }));
       };
