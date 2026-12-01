@@ -11,8 +11,9 @@ public class RafeeqAdhanBootReceiver extends BroadcastReceiver {
             || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)
             || Intent.ACTION_TIME_CHANGED.equals(action)
             || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
-            // The JS layer will refresh the seven-day schedule on next app resume.
-            // Native alarms are intentionally not fabricated here without persisted timing data.
+            // Restore the persisted next-prayer widget and lock-screen countdown after boot/time changes.
+            RafeeqPrayerWidgetProvider.refreshAll(context.getApplicationContext());
+            // Adhan alarm restoration is handled in the separate adhan-reliability phase.
         }
     }
 }
