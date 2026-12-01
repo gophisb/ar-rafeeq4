@@ -26,9 +26,16 @@ Unify all user-visible and scheduled next-prayer data on the existing bundled Mi
 - No native adhan playback changes in this phase.
 
 ## Verification
-- GitHub Actions Android build #29: IN PROGRESS at log creation.
-- RAECS Governance Gate #589: IN PROGRESS at log creation.
-- Real-device timing comparison and background alarm delivery: NOT YET TESTED.
+- GitHub Actions Android build #32: PASS (run ID 46588489722; tested head `bc7cb47f08415830a55a2b52b477be9bf508b620`).
+- `npm run test:prayer-bundle`: PASS, including the new canonical adapter regression test.
+- Android web asset preparation and Capacitor sync: PASS.
+- Gradle debug APK build: PASS (BUILD SUCCESSFUL).
+- APK v2 signature verification: PASS; v2 signer count 1.
+- APK SHA-256: `d104632379929fe664cd04dfa5a6d15a5213f8bd7e2da1e67b42f60c6d40f535`.
+- Artifact: `ar-rafeeq4-qibla-android-debug`, ID `15457454841`, 32,974,491 bytes; archive digest `f68aa4461f73ed9d8af109eb6c047db103c30a5d1da076ec358fc53dddc0ac84`.
+- RAECS Governance Gate #594: PASS (run ID 46588492640).
+- Changed-file review: only the scoped adapter/consumers, test, offline cache, workflow trigger, and task records changed. Qibla HTML/JS and native adhan Java source hashes match the PR base.
+- Real-device timing comparison, widget/lock-screen behavior, and background alarm delivery: NOT YET TESTED.
 
 ## Decision
-Do not advance to the Android widget/lock-screen implementation until this phase's automated gates pass and the diff is reviewed. Do not merge into the design branch or main.
+Automated gates and scope review passed. Proceed to the next separately scoped task for Android widget/lock-screen surfaces; retain real-device checks as a release gate. Do not merge into the design branch or main.

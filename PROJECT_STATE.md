@@ -71,10 +71,11 @@ Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201
 
 ## Active scoped task — RAFEEQ-PRAYER-SOURCE-001
 
-- Status: IMPLEMENTED; automated verification in progress.
-- Branch: `feat/rafeeq-prayer-source-unification-2026-12-01`; PR #23 targets the approved design branch.
-- Base: `c882dae3be54acb09737ba3b0c6cbac06443c475`.
+- Status: TESTED (automated/CI); real-device verification pending.
+- Branch: `feat/rafeeq-prayer-source-unification-2026-12-01`; draft PR #23 targets the approved design branch.
+- Base: `c882dae3be54acb09737ba3b0c6cbac06443c475`; tested head: `bc7cb47f08415830a55a2b52b477be9bf508b620`.
 - Scope: validated adapter over the bundled Mihrab Algeria engine; home/prayer next-prayer display, Ramadan inputs, two-day native schedule, offline shell, and regression test.
 - Protected: Qibla source, Islamic content/audio data, app identity, dependencies, and governance policy/invariants.
-- CI: Android build #29 and RAECS run #589 started; outcomes not yet verified.
+- CI: Android build #32 PASS; Mihrab adapter regression step PASS; APK v2 signature verification PASS; RAECS run #594 PASS.
+- APK: 35 MB; SHA-256 `d104632379929fe664cd04dfa5a6d15a5213f8bd7e2da1e67b42f60c6d40f535`; artifact ID `15457454841`.
 - Runtime: no device behavior is claimed. Native widget, lock-screen display, and adhan playback improvements remain subsequent gated phases.

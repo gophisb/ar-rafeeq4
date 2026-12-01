@@ -45,7 +45,7 @@ RAECS uses explicit task IDs to keep agent work bounded and auditable.
 - **Rollback:** revert the single `styles.css` change from PR #22.
 
 
-| RAFEEQ-PRAYER-SOURCE-001 | Unify home, prayer-page, Ramadan, and native schedule times on the bundled Mihrab Algeria method | IMPLEMENTED; automated verification in progress | agent | PR #23; CI runs #29 and #589 in progress |
+| RAFEEQ-PRAYER-SOURCE-001 | Unify home, prayer-page, Ramadan, and native schedule times on the bundled Mihrab Algeria method | TESTED (CI); real-device verification pending | agent | PR #23; Android build #32 PASS; RAECS #594 PASS; adapter tests PASS; APK v2 signature PASS; SHA-256 d104632379929fe664cd04dfa5a6d15a5213f8bd7e2da1e67b42f60c6d40f535 |
 
 ## RAFEEQ-PRAYER-SOURCE-001 Contract
 
@@ -56,4 +56,4 @@ RAECS uses explicit task IDs to keep agent work bounded and auditable.
 - **Verification:** `npm run test:prayer-bundle`; GitHub Actions Android build; RAECS release gate; changed-file scope review. Real-device comparison and alarm delivery remain separate manual gates.
 - **Risk:** HIGH — prayer-time correctness and background scheduling.
 - **Rollback:** revert this task's commits on its isolated branch only; never modify `main` or merge PR #22 as part of this task.
-- **Status:** IMPLEMENTED; TESTED/PROVEN not claimed until CI and device evidence are complete.
+- **Status:** TESTED for automated adapter tests, Android build, APK v2 signature, and RAECS gate. Real-device timing comparison, widget/lock-screen behavior, and background delivery remain unverified; PROVEN is not claimed.
