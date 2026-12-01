@@ -23,6 +23,13 @@ for (const key of ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']) {
   assert.ok(Number.isInteger(result.minutes[key]), key + ' must expose integer minutes');
 }
 
+const adhanBootReceiver = fs.readFileSync(
+  path.join(__dirname, 'android/RafeeqAdhanBootReceiver.java'),
+  'utf8'
+);
+assert.match(adhanBootReceiver, /SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED/);
+assert.match(adhanBootReceiver, /RafeeqAdhanPlugin\.restoreScheduledAlarms/);
+
 console.log(JSON.stringify({
   status: result.status,
   date: result.date,
@@ -30,11 +37,3 @@ console.log(JSON.stringify({
   distanceKm: result.distanceKm,
   formatted: result.formatted
 }, null, 2));
-
-
-const adhanBootReceiver = fs.readFileSync(
-  path.join(__dirname, 'android/RafeeqAdhanBootReceiver.java'),
-  'utf8'
-);
-assert.match(adhanBootReceiver, /SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED/);
-assert.match(adhanBootReceiver, /RafeeqAdhanPlugin\.restoreScheduledAlarms/);
