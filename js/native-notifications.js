@@ -279,6 +279,7 @@
       }
     }
     return {
+      native: !!playback,
       notificationsGranted: !!notificationResult.granted,
       exactAlarmAllowed,
       exactAlarmRequested
