@@ -32,7 +32,10 @@ assert.equal(Math.round(tomorrowFajr.minutesRemaining), 480);
 assert.equal(RafeeqPrayerTimes.formatCountdown(60), '01:00:00');
 assert.ok(calls.length >= 2, 'tomorrow must be recalculated from the Mihrab engine');
 
+const workingEngine = global.RafeeqAlgeriaPrayer;
+global.RafeeqAlgeriaPrayer = null;
 assert.throws(() => RafeeqPrayerTimes.calculate(today, location), /Mihrab/);
+global.RafeeqAlgeriaPrayer = workingEngine;
 const home = fs.readFileSync(path.join(__dirname, '../pages/home.js'), 'utf8');
 const prayer = fs.readFileSync(path.join(__dirname, '../pages/prayer.js'), 'utf8');
 const notifications = fs.readFileSync(path.join(__dirname, '../js/native-notifications.js'), 'utf8');
