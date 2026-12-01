@@ -79,3 +79,15 @@ Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201
 - CI: Android build #32 PASS; Mihrab adapter regression step PASS; APK v2 signature verification PASS; RAECS run #594 PASS.
 - APK: 35 MB; SHA-256 `d104632379929fe664cd04dfa5a6d15a5213f8bd7e2da1e67b42f60c6d40f535`; artifact ID `15457454841`.
 - Runtime: no device behavior is claimed. Native widget, lock-screen display, and adhan playback improvements remain subsequent gated phases.
+
+
+## Active scoped task — RAFEEQ-NEXT-PRAYER-SURFACES-001
+
+- Status: TESTED (automated/CI); real-device verification pending.
+- Branch: `feat/rafeeq-home-widget-lockscreen-2026-12-01`; draft PR #24 targets PR #23's tested branch.
+- Base: `409f44cf6742211981a0ba928eb40ad52247ca84`; tested head: `af711700209cda5f43a4d81169bf251bedaf777f`.
+- Scope: native home-screen widget, lock-screen countdown notification, persisted Mihrab two-day schedule, next-transition AlarmManager refresh, boot refresh, installer resources, and regression test.
+- Protected: Qibla, Mihrab engine/adapter, native adhan playback service/audio, Quran and other content, app identity, dependencies, and governance policy/invariants.
+- CI: Android build #42 PASS; native integration test PASS; APK v2 signature PASS; RAECS run #619 PASS.
+- APK: 35 MB; SHA-256 `0e92a48297af9239587ed7ea0421c605aea30111ebab48ade4066d3f8f70439b`; artifact ID `15458757133`.
+- Runtime: widget must be added manually from Android launcher Widgets picker. Lock-screen content depends on device lock-screen notification settings; Android 13+ requires notification permission. Real-device behavior not yet verified.
