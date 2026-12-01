@@ -21,19 +21,25 @@ import android.text.format.DateFormat;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.util.ArrayList;
-
 public class RafeeqPrayerWidgetProvider extends AppWidgetProvider {
     private static final String PREFS = "rafeeq_prayer_widget";
     private static final String SCHEDULE_KEY = "schedule";
+    private static final String DISPLAY_KEY = "display";
     private static final String CHANNEL_ID = "rafeeq_next_prayer_v1";
     private static final int NOTIFICATION_ID = 43100;
     private static final int ALARM_REQUEST_ID = 43101;
 
+    private static final String[] PRAYER_KEYS = {
+        "fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"
+    };
+
     private static final class PrayerEntry {
+        final String key;
         final String title;
         final long at;
-        PrayerEntry(String title, long at) {
+
+        PrayerEntry(String key, String title, long at) {
+            this.key = key;
             this.title = title;
             this.at = at;
         }
@@ -63,6 +69,15 @@ public class RafeeqPrayerWidgetProvider extends AppWidgetProvider {
         scheduleNextRefresh(context, next.at);
     }
 
+    private static JSONObject readDisplay(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        try {
+            return new JSONObject(prefs.getString(DISPLAY_KEY, "{}"));
+        } catch (Exception ignored) {
+            return new JSONObject();
+        }
+    }
+
     private static PrayerEntry findNextPrayer(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String raw = prefs.getString(SCHEDULE_KEY, "[]");
@@ -73,28 +88,70 @@ public class RafeeqPrayerWidgetProvider extends AppWidgetProvider {
             for (int i = 0; i < values.length(); i++) {
                 JSONObject item = values.optJSONObject(i);
                 if (item == null) continue;
+                String key = item.optString("key", "").trim();
                 String title = item.optString("title", "").trim();
                 long at = item.optLong("at", 0L);
                 if (title.isEmpty() || at <= threshold) continue;
-                if (nearest == null || at < nearest.at) nearest = new PrayerEntry(title, at);
+                if (nearest == null || at < nearest.at) {
+                    nearest = new PrayerEntry(key, title, at);
+                }
             }
         } catch (Exception ignored) {}
         return nearest;
     }
 
+    private static String displayTime(JSONObject display, String key) {
+        JSONObject times = display.optJSONObject("times");
+        return times == null ? "--:--" : times.optString(key, "--:--");
+    }
+
+    private static void setPrayerCell(RemoteViews views, JSONObject display,
+                                      String key, int nameId, int timeId,
+                                      PrayerEntry next) {
+        views.setTextViewText(timeId, displayTime(display, key));
+        boolean active = next != null && key.equals(next.key);
+        views.setInt(nameId, "setBackgroundResource",
+                active ? R.drawable.rafeeq_prayer_widget_active : R.drawable.rafeeq_prayer_widget_cell);
+        views.setInt(timeId, "setBackgroundResource",
+                active ? R.drawable.rafeeq_prayer_widget_active : R.drawable.rafeeq_prayer_widget_cell);
+        if (active) {
+            views.setTextColor(nameId, Color.rgb(255, 221, 145));
+            views.setTextColor(timeId, Color.rgb(255, 221, 145));
+        } else {
+            views.setTextColor(nameId, Color.rgb(224, 235, 231));
+            views.setTextColor(timeId, Color.WHITE);
+        }
+    }
+
     private static RemoteViews buildViews(Context context, PrayerEntry next) {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.rafeeq_prayer_widget);
-        views.setTextViewText(R.id.widget_heading, "الصلاة القادمة");
+        JSONObject display = readDisplay(context);
+
+        views.setTextViewText(R.id.widget_city,
+                display.optString("city", "الجزائر"));
+        views.setTextViewText(R.id.widget_gregorian,
+                display.optString("gregorianDate", "—"));
+        views.setTextViewText(R.id.widget_hijri,
+                display.optString("hijriDate", "التاريخ الهجري غير متاح"));
         views.setTextViewText(R.id.widget_brand, "الرفيق الجزائري");
+
+        setPrayerCell(views, display, "fajr", R.id.widget_fajr_name, R.id.widget_fajr_time, next);
+        setPrayerCell(views, display, "sunrise", R.id.widget_sunrise_name, R.id.widget_sunrise_time, next);
+        setPrayerCell(views, display, "dhuhr", R.id.widget_dhuhr_name, R.id.widget_dhuhr_time, next);
+        setPrayerCell(views, display, "asr", R.id.widget_asr_name, R.id.widget_asr_time, next);
+        setPrayerCell(views, display, "maghrib", R.id.widget_maghrib_name, R.id.widget_maghrib_time, next);
+        setPrayerCell(views, display, "isha", R.id.widget_isha_name, R.id.widget_isha_time, next);
+
         if (next == null) {
             views.setTextViewText(R.id.widget_prayer_name, "افتح الرفيق لتحديث المواقيت");
             views.setTextViewText(R.id.widget_prayer_time, "--:--");
-            views.setTextViewText(R.id.widget_countdown, "--:--");
+            views.setTextViewText(R.id.widget_next_label, "مواقيت الصلاة");
             views.setChronometer(R.id.widget_countdown, SystemClock.elapsedRealtime(), "%s", false);
         } else {
             views.setTextViewText(R.id.widget_prayer_name, next.title);
             views.setTextViewText(R.id.widget_prayer_time,
                     DateFormat.getTimeFormat(context).format(new java.util.Date(next.at)));
+            views.setTextViewText(R.id.widget_next_label, "متبقٍ على صلاة " + next.title);
             long remaining = Math.max(0L, next.at - System.currentTimeMillis());
             long base = SystemClock.elapsedRealtime() + remaining;
             views.setChronometer(R.id.widget_countdown, base, "%s", true);
