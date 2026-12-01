@@ -79,7 +79,7 @@
     calculateDay(new Date());
   }
   function calculateDay(now) {
-    if (!location || !window.PrayerEngine) return null;
+    if (!location || !window.RafeeqPrayerTimes) return null;
     const keyNow = dateKey(now);
     if (!dailyTimes || calculationDateKey !== keyNow) {
       try {
@@ -166,7 +166,7 @@
   function initialize() {
     if (initialized) return;
     initialized = true;
-    if (!window.Locations || !window.PrayerEngine || !window.LocationManager) {
+    if (!window.Locations || !window.PrayerEngine || !window.RafeeqPrayerTimes || !window.LocationManager) {
       if (locationStatus) locationStatus.textContent = 'خدمات الموقع أو محرك الصلاة غير متاحة.';
       return;
     }
