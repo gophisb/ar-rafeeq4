@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 global.window = globalThis;
 require('../vendor/mihrab-algeria.js');
@@ -28,3 +30,11 @@ console.log(JSON.stringify({
   distanceKm: result.distanceKm,
   formatted: result.formatted
 }, null, 2));
+
+
+const adhanBootReceiver = fs.readFileSync(
+  path.join(__dirname, 'android/RafeeqAdhanBootReceiver.java'),
+  'utf8'
+);
+assert.match(adhanBootReceiver, /SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED/);
+assert.match(adhanBootReceiver, /RafeeqAdhanPlugin\.restoreScheduledAlarms/);

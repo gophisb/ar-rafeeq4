@@ -9,6 +9,7 @@ on:
       - feat/rafeeq-prayer-source-unification-2026-12-01
       - feat/rafeeq-home-widget-lockscreen-2026-12-01
       - feat/rafeeq-adhan-controls-reliability-2026-12-01
+      - fix/rafeeq-adhan-permission-restore-2026-12-01
   workflow_dispatch:
 
 permissions:

@@ -10,7 +10,8 @@ public class RafeeqAdhanBootReceiver extends BroadcastReceiver {
         if (Intent.ACTION_BOOT_COMPLETED.equals(action)
             || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)
             || Intent.ACTION_TIME_CHANGED.equals(action)
-            || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
+            || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+            || "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED".equals(action)) {
             // Restore the persisted next-prayer widget and lock-screen countdown after boot/time changes.
             RafeeqPrayerWidgetProvider.refreshAll(context.getApplicationContext());
             RafeeqAdhanPlugin.restoreScheduledAlarms(context.getApplicationContext());
