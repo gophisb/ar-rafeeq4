@@ -14,6 +14,7 @@ fs.mkdirSync(rawDir, { recursive: true });
 for (const name of [
   'RafeeqAdhanPlugin.java',
   'RafeeqAdhanReceiver.java',
+  'RafeeqAdhanStopReceiver.java',
   'RafeeqAdhanService.java',
   'RafeeqAdhanBootReceiver.java',
   'RafeeqTorchPlugin.java',
@@ -74,7 +75,7 @@ for (const permission of permissions) {
   const tag = `    <uses-permission android:name="${permission}" />\\n`;
   if (!xml.includes(`android:name="${permission}"`)) xml = xml.replace('<application', tag + '<application');
 }
-const components = `\\n        <receiver android:name=".RafeeqAdhanReceiver" android:exported="false" />\\n        <receiver android:name=".RafeeqAdhanBootReceiver" android:enabled="true" android:exported="false">\\n            <intent-filter>\\n                <action android:name="android.intent.action.BOOT_COMPLETED" />\\n                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\\n                <action android:name="android.intent.action.TIME_SET" />\\n                <action android:name="android.intent.action.TIMEZONE_CHANGED" />\\n            </intent-filter>\\n        </receiver>\\n        <service android:name=".RafeeqAdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />\\n`;
+const components = `\\n        <receiver android:name=".RafeeqAdhanReceiver" android:exported="false" />\\n        <receiver android:name=".RafeeqAdhanStopReceiver" android:exported="false" />\\n        <receiver android:name=".RafeeqAdhanBootReceiver" android:enabled="true" android:exported="false">\\n            <intent-filter>\\n                <action android:name="android.intent.action.BOOT_COMPLETED" />\\n                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\\n                <action android:name="android.intent.action.TIME_SET" />\\n                <action android:name="android.intent.action.TIMEZONE_CHANGED" />\\n                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />\\n            </intent-filter>\\n        </receiver>\\n        <service android:name=".RafeeqAdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />\\n`;
 if (!xml.includes('android:name=".RafeeqAdhanService"')) xml = xml.replace('</application>', components + '    </application>');
 const widgetComponents = `\n        <receiver android:name=".RafeeqPrayerWidgetProvider" android:enabled="true" android:exported="true" android:label="الصلاة القادمة — الرفيق">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />\n            </intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rafeeq_prayer_widget_info" />\n        </receiver>\n        <receiver android:name=".RafeeqPrayerWidgetReceiver" android:enabled="true" android:exported="false" />\n`;
 if (!xml.includes('android:name=".RafeeqPrayerWidgetProvider"')) {
@@ -82,4 +83,4 @@ if (!xml.includes('android:name=".RafeeqPrayerWidgetProvider"')) {
 }
 
 fs.writeFileSync(manifest, xml);
-console.log('Installed native locked-screen adhan layer.');
+console.log('Installed native adhan, prayer widget, and lock-screen layers.');
