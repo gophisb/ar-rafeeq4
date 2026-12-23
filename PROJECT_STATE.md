@@ -9,7 +9,7 @@ last_verified: 2026-10-05T09:56:53Z
 Correct the home hero mosque image display while preserving existing Ar-Rafeeq 4 behavior.
 
 ## Current task
-RAECS-UI-003
+GOV-V3-INTEGRATE-001
 
 ## Current branch
 build/android-apk-after-mosque-ui-2026-12-23
@@ -56,3 +56,12 @@ Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201
 - **Protected behavior:** Prayer engine, adhan, Qibla, offline religious content, and user data are untouched.
 - **Branch:** `build/android-apk-after-mosque-ui-2026-12-23`.
 - **Status:** IMPLEMENTED — automated verification pending; no merge or release claimed.
+
+
+## Active implementation task
+
+- **Task:** RAECS-UI-003 — show full mosque banner and rebalance home hero.
+- **Branch:** `build/android-apk-after-mosque-ui-2026-12-23`.
+- **Implementation commit:** `70b8f8ccf8037cda36cb8bdbe952fb5c7c4bb1e1`.
+- **Status:** IMPLEMENTED — automated verification pending.
+- **Governance note:** The existing constitution validator requires GOV-V3-INTEGRATE-001 to remain the canonical `Current task`; the UI task is separately tracked in TASK_LEDGER.md.

@@ -6,6 +6,7 @@ RAECS uses explicit task IDs to keep agent work bounded and auditable.
 |---|---|---|---|---|
 | RAECS-300 | Existing RAECS v3.0 governance baseline | DONE | human/agent | repository baseline |
 | GOV-V3-INTEGRATE-001 | Integrate RAFEEQ Engineering Constitution V3 | PROVEN | human/agent | Run #296 15/15 PASS; independent scope review; merged PR #7 |
+| RAECS-UI-003 | Show full mosque banner and rebalance home hero | IMPLEMENTED | agent | Commit 70b8f8c; RAECS and Android verification pending |
 
 ## GOV-V3-INTEGRATE-001 Contract
 
