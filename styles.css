@@ -3334,3 +3334,327 @@ html[data-font-size="large"] { font-size: 18px; }
     align-items: center;
     gap: 10px;
 }
+
+
+/* ==========================================================
+   RAECS-UI-001 — HOME VISUAL REPLACEMENT
+   Presentation only: preserve all existing IDs and behavior.
+   ========================================================== */
+
+.page-home {
+    padding-inline: 18px;
+    padding-bottom: 30px;
+}
+
+.page-home .hero-section {
+    min-height: clamp(390px, 118vw, 500px);
+    margin: 0 0 16px;
+    padding: 25px 24px 28px;
+    border: 1px solid rgba(94, 234, 212, .28);
+    border-radius: 38px;
+    background:
+        radial-gradient(ellipse at 82% 4%, rgba(20, 184, 166, .25), transparent 34%),
+        radial-gradient(ellipse at 10% 100%, rgba(216, 180, 106, .16), transparent 42%),
+        linear-gradient(145deg, rgba(7, 49, 55, .97), rgba(4, 25, 37, .96) 58%, rgba(5, 44, 46, .98));
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.08);
+    isolation: isolate;
+}
+
+.page-home .hero-section::before {
+    inset: 0;
+    z-index: -1;
+    opacity: .42;
+    background:
+        repeating-radial-gradient(ellipse at 100% 0%, transparent 0 17px, rgba(216,180,106,.15) 18px 19px, transparent 20px 34px),
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(94,234,212,.045) 39px 40px),
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(94,234,212,.045) 39px 40px);
+    mask-image: linear-gradient(135deg, #000 0%, transparent 62%);
+}
+
+.page-home .hero-section::after {
+    width: 100%;
+    height: 46%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    opacity: .95;
+    background:
+        radial-gradient(ellipse at 42% 100%, rgba(216,180,106,.24) 0 14%, transparent 14.5%),
+        radial-gradient(ellipse at 42% 100%, rgba(6,34,39,.82) 0 24%, transparent 24.5%),
+        linear-gradient(to top, rgba(2,15,25,.62), transparent 82%);
+    pointer-events: none;
+}
+
+.page-home .hero-top {
+    align-items: flex-start;
+    min-height: 72px;
+}
+
+.page-home .hero-brand {
+    gap: 12px;
+}
+
+.page-home .hero-brand-mark {
+    width: 56px;
+    height: 56px;
+    color: #f1d28a;
+    background: rgba(216,180,106,.10);
+    border: 1px solid rgba(216,180,106,.28);
+    border-radius: 19px;
+}
+
+.page-home .hero-brand-name {
+    font-size: 27px;
+    color: #fff;
+    letter-spacing: -.4px;
+}
+
+.page-home .hero-brand-caption {
+    margin-top: 5px;
+    color: rgba(230,244,241,.72);
+    font-size: 13px;
+}
+
+.page-home .icon-button {
+    width: 54px;
+    height: 54px;
+    color: #f1d28a;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 19px;
+}
+
+.page-home .hero-content {
+    margin-top: clamp(76px, 20vw, 112px);
+    text-align: right;
+    max-width: 100%;
+}
+
+.page-home .hero-greeting {
+    padding: 9px 15px;
+    color: #68e8d4;
+    background: rgba(10, 120, 111, .18);
+    border: 1px solid rgba(55, 211, 190, .24);
+    font-size: clamp(12px, 3.4vw, 16px);
+    line-height: 1.55;
+}
+
+.page-home .hero-content h1 {
+    margin-top: 23px;
+    color: #fff;
+    font-size: clamp(31px, 8.5vw, 46px);
+    line-height: 1.3;
+    letter-spacing: -.8px;
+}
+
+.page-home .hero-content h1 strong {
+    color: #55e3ce;
+    text-shadow: 0 0 26px rgba(45, 220, 195, .24);
+}
+
+.page-home .hero-content p {
+    max-width: 100%;
+    margin-top: 12px;
+    color: rgba(235,245,243,.76);
+    font-size: clamp(13px, 3.5vw, 16px);
+    line-height: 1.8;
+}
+
+.page-home .info-strip {
+    min-height: 90px;
+    margin: 0 0 18px;
+    padding: 15px 18px;
+    border: 1px solid rgba(94,234,212,.22);
+    border-radius: 28px;
+    background: linear-gradient(120deg, rgba(8,55,60,.94), rgba(11,39,53,.96));
+    box-shadow: 0 12px 32px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+.page-home .info-item {
+    gap: 11px;
+}
+
+.page-home .info-icon {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+    color: #f1d28a;
+    border: 1px solid rgba(216,180,106,.17);
+    border-radius: 15px;
+    background: rgba(216,180,106,.08);
+}
+
+.page-home .info-label {
+    color: rgba(226,241,238,.62);
+    font-size: 11px;
+}
+
+.page-home .info-item strong {
+    margin-top: 4px;
+    color: #fff;
+    font-size: clamp(14px, 4vw, 18px);
+    font-weight: 800;
+}
+
+.page-home .info-divider {
+    height: 44px;
+    margin-inline: 12px;
+    background: rgba(94,234,212,.22);
+}
+
+.page-home .prayer-hero {
+    min-height: 360px;
+    margin: 0 0 26px;
+    padding: 25px 23px 22px;
+    border: 1px solid rgba(94,234,212,.27);
+    border-radius: 36px;
+    background:
+        radial-gradient(ellipse at 95% 0%, rgba(17,151,131,.24), transparent 40%),
+        radial-gradient(ellipse at 0% 100%, rgba(216,180,106,.12), transparent 42%),
+        linear-gradient(145deg, rgba(5,53,55,.98), rgba(4,27,39,.98) 66%, rgba(5,45,46,.98));
+    box-shadow: 0 18px 46px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+.page-home .prayer-hero::before {
+    opacity: .32;
+    background:
+        repeating-radial-gradient(ellipse at 0% 0%, transparent 0 16px, rgba(216,180,106,.16) 17px 18px, transparent 19px 32px);
+    mask-image: linear-gradient(125deg, #000 0%, transparent 54%);
+}
+
+.page-home .prayer-glow {
+    width: 260px;
+    height: 260px;
+    right: -120px;
+    top: -145px;
+    background: radial-gradient(circle, rgba(36,211,185,.22), transparent 70%);
+}
+
+.page-home .prayer-header {
+    align-items: flex-start;
+}
+
+.page-home .eyebrow {
+    color: rgba(231,243,240,.68);
+    font-size: 14px;
+}
+
+.page-home .prayer-header h2 {
+    margin-top: 9px;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.page-home .home-current-time {
+    margin-top: 7px;
+    color: #57dfcb;
+    font-size: 19px;
+    letter-spacing: .02em;
+    direction: ltr;
+}
+
+.page-home .prayer-symbol {
+    width: 60px;
+    height: 60px;
+    border-radius: 19px;
+    border-color: rgba(216,180,106,.24);
+    background: rgba(216,180,106,.10);
+}
+
+.page-home .prayer-symbol-image {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.page-home .prayer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 42px;
+}
+
+.page-home .prayer-time-large {
+    min-width: 0;
+    color: #55e3ce;
+    font-size: clamp(47px, 13vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    text-align: right;
+    direction: ltr;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 34px rgba(45,220,195,.22);
+}
+
+.page-home .prayer-countdown {
+    min-width: 0;
+    padding: 13px 9px;
+    border: 1px solid rgba(94,234,212,.36);
+    border-radius: 20px;
+    background: rgba(2,24,32,.42);
+}
+
+.page-home .prayer-countdown span {
+    color: rgba(232,244,241,.70);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.page-home .prayer-countdown strong {
+    margin-top: 6px;
+    color: #f1d28a;
+    font-size: clamp(16px, 4.5vw, 22px);
+    font-variant-numeric: tabular-nums;
+}
+
+.page-home .prayer-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-color: rgba(94,234,212,.17);
+    color: rgba(232,244,241,.68);
+    font-size: 12px;
+}
+
+.page-home .prayer-footer .text-button {
+    color: #65e5d1;
+    font-size: 12px;
+}
+
+@media (max-width: 380px) {
+    .page-home {
+        padding-inline: 12px;
+    }
+
+    .page-home .hero-section {
+        padding: 20px 18px 24px;
+    }
+
+    .page-home .info-strip {
+        padding-inline: 12px;
+    }
+
+    .page-home .info-divider {
+        margin-inline: 7px;
+    }
+
+    .page-home .prayer-hero {
+        padding-inline: 17px;
+    }
+
+    .page-home .prayer-main {
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-home .hero-section,
+    .page-home .info-strip,
+    .page-home .prayer-hero {
+        transition: none;
+    }
+}
