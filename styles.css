@@ -3658,3 +3658,19 @@ html[data-font-size="large"] { font-size: 18px; }
         transition: none;
     }
 }
+
+
+/* RAECS-UI-002 — generated mosque artwork integration */
+.page-home .hero-section {
+    background-image:
+        linear-gradient(to top, rgba(4, 25, 37, .10), rgba(4, 25, 37, .02) 60%, rgba(4, 25, 37, .22)),
+        url("./assets/rafeeq-mosque-banner.webp");
+    background-position: center bottom, center bottom;
+    background-size: 100% 34%, 100% auto;
+    background-repeat: no-repeat;
+}
+
+.page-home .hero-section::after {
+    background: linear-gradient(to top, rgba(2, 15, 25, .10), transparent 78%);
+    opacity: 1;
+}
