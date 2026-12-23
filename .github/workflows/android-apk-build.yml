@@ -1,0 +1,59 @@
+name: Al-Rafeeq Android APK
+
+on:
+  push:
+    branches:
+      - build/android-apk-after-mosque-ui-2026-12-23
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Prepare web assets
+        run: npm run prepare:web
+      - name: Generate Capacitor Android project
+        run: npx cap add android
+      - name: Install native adhan layer
+        run: node scripts/install-android-adhan.mjs
+      - name: Sync Capacitor plugins and assets
+        run: npx cap sync android
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --stacktrace
+      - name: Verify APK signature and checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+          sha256sum "$APK" | tee app-debug.apk.sha256
+          ls -lh "$APK"
+      - name: Upload installable debug APK and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: ar-rafeeq4-android-debug-after-mosque-ui
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            app-debug.apk.sha256
+          if-no-files-found: error
