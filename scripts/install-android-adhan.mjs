@@ -20,19 +20,22 @@ for (const name of javaFiles) {
 }
 fs.copyFileSync(path.join(root, 'assets', 'audio', 'adhan.mp3'), path.join(rawDir, 'adhan.mp3'));
 
-fs.writeFileSync(path.join(javaDir, 'MainActivity.java'), \`package com.gophisb.arrafeeq4;
-
-import android.os.Bundle;
-import com.getcapacitor.BridgeActivity;
-
-public class MainActivity extends BridgeActivity {
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        registerPlugin(RafeeqAdhanPlugin.class);
-        super.onCreate(savedInstanceState);
-    }
-}
-\`);
+const activity = [
+  'package com.gophisb.arrafeeq4;',
+  '',
+  'import android.os.Bundle;',
+  'import com.getcapacitor.BridgeActivity;',
+  '',
+  'public class MainActivity extends BridgeActivity {',
+  '    @Override',
+  '    public void onCreate(Bundle savedInstanceState) {',
+  '        registerPlugin(RafeeqAdhanPlugin.class);',
+  '        super.onCreate(savedInstanceState);',
+  '    }',
+  '}',
+  ''
+].join('\n');
+fs.writeFileSync(path.join(javaDir, 'MainActivity.java'), activity);
 
 const manifestPath = path.join(main, 'AndroidManifest.xml');
 let xml = fs.readFileSync(manifestPath, 'utf8');
@@ -49,19 +52,21 @@ for (const permission of permissions) {
     xml = xml.replace('<application', '    <uses-permission android:name="' + permission + '" />\n<application');
   }
 }
-const components = \`
-        <receiver android:name=".RafeeqAdhanReceiver" android:exported="false" />
-        <receiver android:name=".RafeeqAdhanStopReceiver" android:exported="false" />
-        <receiver android:name=".RafeeqAdhanBootReceiver" android:enabled="true" android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-            </intent-filter>
-        </receiver>
-        <service android:name=".RafeeqAdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
-\`;
+const components = [
+  '',
+  '        <receiver android:name=".RafeeqAdhanReceiver" android:exported="false" />',
+  '        <receiver android:name=".RafeeqAdhanStopReceiver" android:exported="false" />',
+  '        <receiver android:name=".RafeeqAdhanBootReceiver" android:enabled="true" android:exported="false">',
+  '            <intent-filter>',
+  '                <action android:name="android.intent.action.BOOT_COMPLETED" />',
+  '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />',
+  '                <action android:name="android.intent.action.TIME_SET" />',
+  '                <action android:name="android.intent.action.TIMEZONE_CHANGED" />',
+  '            </intent-filter>',
+  '        </receiver>',
+  '        <service android:name=".RafeeqAdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />',
+  ''
+].join('\n');
 if (!xml.includes('android:name=".RafeeqAdhanService"')) {
   xml = xml.replace('</application>', components + '    </application>');
 }
