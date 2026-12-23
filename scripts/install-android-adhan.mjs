@@ -20,7 +20,7 @@ for (const name of javaFiles) {
 }
 fs.copyFileSync(path.join(root, 'assets', 'audio', 'adhan.mp3'), path.join(rawDir, 'adhan.mp3'));
 
-fs.writeFileSync(path.join(javaDir, 'MainActivity.java'), `package com.gophisb.arrafeeq4;
+fs.writeFileSync(path.join(javaDir, 'MainActivity.java'), \`package com.gophisb.arrafeeq4;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
@@ -32,7 +32,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
     }
 }
-`);
+\`);
 
 const manifestPath = path.join(main, 'AndroidManifest.xml');
 let xml = fs.readFileSync(manifestPath, 'utf8');
@@ -46,10 +46,10 @@ const permissions = [
 ];
 for (const permission of permissions) {
   if (!xml.includes('android:name="' + permission + '"')) {
-    xml = xml.replace('<application', '    <uses-permission android:name="' + permission + '" />\\n<application');
+    xml = xml.replace('<application', '    <uses-permission android:name="' + permission + '" />\n<application');
   }
 }
-const components = `
+const components = \`
         <receiver android:name=".RafeeqAdhanReceiver" android:exported="false" />
         <receiver android:name=".RafeeqAdhanStopReceiver" android:exported="false" />
         <receiver android:name=".RafeeqAdhanBootReceiver" android:enabled="true" android:exported="false">
@@ -61,7 +61,7 @@ const components = `
             </intent-filter>
         </receiver>
         <service android:name=".RafeeqAdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
-`;
+\`;
 if (!xml.includes('android:name=".RafeeqAdhanService"')) {
   xml = xml.replace('</application>', components + '    </application>');
 }
