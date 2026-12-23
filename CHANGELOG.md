@@ -9,3 +9,9 @@
 ## 3.1.0 — RAFEEQ ENGINEERING CONSTITUTION V3
 - Integrated the V3 constitution, bounded machine policy, persistent state, task contracts, invariants, requirements traceability, executable validators, and evidence gates on an isolated branch.
 - Application functionality is intentionally unchanged by this governance integration.
+
+
+## 2026-12-23 — RAECS-UI-003
+- Render the mosque banner as a full-frame image with preserved aspect ratio instead of a background layer behind hero text.
+- Reduce excess hero spacing and increment stylesheet/service-worker cache versions.
+- Android build and governance verification pending.

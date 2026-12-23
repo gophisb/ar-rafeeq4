@@ -31,3 +31,21 @@ RAECS uses explicit task IDs to keep agent work bounded and auditable.
 - Do not silently change task scope.
 - A failed task is not marked DONE.
 - Closed tasks must point to evidence.
+
+ 
+## RAECS-UI-003 Contract
+
+- **Objective:** Display the complete mosque banner image on the home screen and refine hero spacing without changing application behavior.
+- **Context:** On the installed Android build, only part of the mosque artwork is visible. The current CSS paints the image as a background behind the hero content.
+- **Allowed files:** `pages/home.html`, `styles.css`, `index.html`, `sw.js`, this task ledger, project state, changelog, and OPLOG evidence.
+- **Forbidden:** Prayer calculations, adhan scheduling/playback, Qibla behavior, Quran/tafsir/hadith/adhkar content, permissions, governance policy, and user data.
+- **Acceptance:**
+  1. Mosque artwork is a normal image element, not a cropped background layer.
+  2. Intrinsic aspect ratio is preserved with `object-fit: contain`.
+  3. Hero text and image occupy separate flow space without overlap.
+  4. CSS and service-worker cache versions are incremented.
+  5. RAECS gate and Android APK workflow pass.
+- **Verification:** RAECS Governance Gate; Android APK build and signature verification; inspect changed-file scope.
+- **Risk:** LOW — presentation-only change.
+- **Rollback:** Revert the single RAECS-UI-003 commit.
+- **Status:** IMPLEMENTED — automated verification pending.

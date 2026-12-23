@@ -3660,17 +3660,53 @@ html[data-font-size="large"] { font-size: 18px; }
 }
 
 
-/* RAECS-UI-002 — generated mosque artwork integration */
+/* RAECS-UI-003 — full-frame mosque artwork and balanced home hero */
 .page-home .hero-section {
+    min-height: 0;
+    padding: 23px 22px 20px;
     background-image:
-        linear-gradient(to top, rgba(4, 25, 37, .10), rgba(4, 25, 37, .02) 60%, rgba(4, 25, 37, .22)),
-        url("./assets/rafeeq-mosque-banner.webp");
-    background-position: center bottom, center bottom;
-    background-size: 100% 34%, 100% auto;
+        radial-gradient(ellipse at 82% 4%, rgba(20, 184, 166, .25), transparent 34%),
+        radial-gradient(ellipse at 10% 100%, rgba(216, 180, 106, .16), transparent 42%),
+        linear-gradient(145deg, rgba(7, 49, 55, .97), rgba(4, 25, 37, .96) 58%, rgba(5, 44, 46, .98));
     background-repeat: no-repeat;
 }
 
+.page-home .hero-content {
+    margin-top: clamp(48px, 12vw, 68px);
+}
+
+.page-home .home-mosque-art {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 420 / 106;
+    object-fit: contain;
+    object-position: center;
+    margin: 22px auto 0;
+    border: 1px solid rgba(216, 180, 106, .42);
+    border-radius: 20px;
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, .24),
+        0 0 24px rgba(32, 201, 151, .10);
+}
+
 .page-home .hero-section::after {
-    background: linear-gradient(to top, rgba(2, 15, 25, .10), transparent 78%);
+    z-index: 0;
+    height: 34%;
+    background: linear-gradient(to top, rgba(2, 15, 25, .12), transparent 82%);
     opacity: 1;
+}
+
+@media (max-width: 380px) {
+    .page-home .hero-section {
+        padding: 20px 18px 18px;
+    }
+
+    .page-home .home-mosque-art {
+        margin-top: 18px;
+        border-radius: 16px;
+    }
 }

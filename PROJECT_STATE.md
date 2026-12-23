@@ -1,27 +1,27 @@
 # Ar-Rafeeq 4 Project State
 
-status: PROVEN
+status: IMPLEMENTED
 version: 3.1.0
 baseline: Ar-Rafeeq 4 main
 last_verified: 2026-10-05T09:56:53Z
 
 ## Current objective
-Integrate the proven RAFEEQ Engineering Constitution V3 governance layer without breaking existing Ar-Rafeeq 4 functionality.
+Correct the home hero mosque image display while preserving existing Ar-Rafeeq 4 behavior.
 
 ## Current task
-GOV-V3-INTEGRATE-001
+RAECS-UI-003
 
 ## Current branch
-main
+build/android-apk-after-mosque-ui-2026-12-23
 
 ## Last verified commit
 27402fd3b7b6dec44809dd77bdea2fa22e3da3ee
 
 ## Build status
-UNKNOWN — no application build claim is made by this governance integration task.
+PENDING — RAECS-UI-003 Android APK workflow.
 
 ## Test status
-PASS — GitHub Actions Run #293 passed all 15 release-gate checks after the review/checkpoint updates.
+PENDING — RAECS-UI-003 RAECS and Android build workflows.
 
 ## System posture
 - Existing Ar-Rafeeq 4 application behavior is protected.
@@ -47,3 +47,12 @@ Final checkpoint: governance integration merged as PR #7 at 27402fd3b7b6dec44809
 
 ## Last checkpoint
 Branch created from Ar-Rafeeq 4 main at 394927d916a05ebf6dbb3fa71e23156f21083201.
+
+
+## Active checkpoint — RAECS-UI-003
+
+- **Scope:** Home hero image presentation and cache invalidation only.
+- **Implementation:** Replace the background-painted mosque artwork with a semantic image element preserving its intrinsic ratio; rebalance hero spacing.
+- **Protected behavior:** Prayer engine, adhan, Qibla, offline religious content, and user data are untouched.
+- **Branch:** `build/android-apk-after-mosque-ui-2026-12-23`.
+- **Status:** IMPLEMENTED — automated verification pending; no merge or release claimed.
