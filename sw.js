@@ -3,6 +3,7 @@ const APP_SHELL = [
   './',
   './index.html',
   './styles.css?v=17',
+  './assets/rafeeq-mosque-banner.webp',
   './variables.css',
   './config.js',
   './prayer.js',
