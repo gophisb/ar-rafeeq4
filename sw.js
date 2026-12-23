@@ -1,8 +1,8 @@
-const CACHE_NAME = 'rafeeq4-core-v20';
+const CACHE_NAME = 'rafeeq4-core-v21';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=17',
+  './styles.css?v=18',
   './assets/rafeeq-mosque-banner.webp',
   './variables.css',
   './config.js',
