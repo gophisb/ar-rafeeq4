@@ -3674,3 +3674,163 @@ html[data-font-size="large"] { font-size: 18px; }
     background: linear-gradient(to top, rgba(2, 15, 25, .10), transparent 78%);
     opacity: 1;
 }
+
+
+/* ==========================================================
+   RAECS-UI-004 — HOME VISUAL HARMONY / SOFT 3D
+   Scoped to the home page. Preserve the existing navy, emerald,
+   aqua and antique-gold identity; no feature or data changes.
+========================================================== */
+
+.page-home .hero-section {
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 88% 8%, rgba(32,201,151,.20), transparent 34%),
+        radial-gradient(circle at 8% 92%, rgba(216,180,106,.11), transparent 30%),
+        linear-gradient(145deg, #142f3a 0%, #0c1d2a 58%, #091521 100%);
+    border-color: rgba(216,180,106,.22);
+    box-shadow:
+        0 24px 48px rgba(0,0,0,.30),
+        0 7px 0 rgba(3,10,17,.42),
+        inset 0 1px 0 rgba(255,255,255,.13),
+        inset 0 -1px 0 rgba(0,0,0,.22);
+}
+
+.page-home .hero-content {
+    margin-top: 26px;
+}
+
+.page-home .hero-greeting {
+    background: rgba(32,201,151,.10);
+    border-color: rgba(94,234,212,.22);
+    color: var(--primary-bright);
+}
+
+.page-home .hero-content h1 strong {
+    color: var(--gold-light);
+    text-shadow: 0 2px 16px rgba(216,180,106,.20);
+}
+
+.page-home .home-mosque-art {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 420 / 106;
+    margin: 16px auto 0;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 12px 12px rgba(0,0,0,.30));
+}
+
+.page-home .card-premium,
+.page-home .info-strip,
+.page-home .quick-card,
+.page-home .verse-card,
+.page-home .progress-card,
+.page-home .dhikr-card,
+.page-home .service-item {
+    border-color: rgba(148,177,183,.17);
+    box-shadow:
+        0 15px 28px rgba(0,0,0,.22),
+        0 4px 0 rgba(2,9,15,.34),
+        inset 0 1px 0 rgba(255,255,255,.10),
+        inset 0 -1px 0 rgba(0,0,0,.16);
+    transform: translateZ(0);
+}
+
+.page-home .prayer-hero {
+    border-color: rgba(216,180,106,.30);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(32,201,151,.18), transparent 38%),
+        linear-gradient(145deg, rgba(24,57,60,.98), rgba(13,31,43,.98));
+    box-shadow:
+        0 20px 38px rgba(0,0,0,.28),
+        0 5px 0 rgba(2,10,15,.40),
+        inset 0 1px 0 rgba(255,255,255,.13),
+        inset 0 -1px 0 rgba(0,0,0,.20);
+}
+
+.page-home .quick-card-quran,
+.page-home .quick-card-azkar,
+.page-home .quick-card-qibla,
+.page-home .quick-card-nawawi {
+    background:
+        radial-gradient(circle at 100% 0, rgba(32,201,151,.13), transparent 56%),
+        linear-gradient(145deg, rgba(24,45,56,.96), rgba(13,28,41,.98));
+}
+
+.page-home .quick-card-azkar {
+    background:
+        radial-gradient(circle at 100% 0, rgba(216,180,106,.15), transparent 56%),
+        linear-gradient(145deg, rgba(24,45,56,.96), rgba(13,28,41,.98));
+}
+
+.page-home .quick-card-qibla,
+.page-home .quick-card-nawawi {
+    border-color: rgba(148,177,183,.17);
+}
+
+.page-home .quick-card:hover,
+.page-home .service-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(216,180,106,.38);
+    box-shadow:
+        0 20px 34px rgba(0,0,0,.27),
+        0 6px 0 rgba(2,9,15,.30),
+        inset 0 1px 0 rgba(255,255,255,.13);
+}
+
+.page-home .quick-icon,
+.page-home .service-icon,
+.page-home .prayer-symbol {
+    border: 1px solid rgba(216,180,106,.20);
+    background: linear-gradient(145deg, rgba(216,180,106,.16), rgba(32,201,151,.10));
+    box-shadow:
+        0 7px 14px rgba(0,0,0,.20),
+        inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+.page-home .verse-card {
+    border-color: rgba(216,180,106,.25);
+    background:
+        radial-gradient(circle at 100% 0, rgba(216,180,106,.12), transparent 42%),
+        linear-gradient(145deg, rgba(25,43,52,.97), rgba(13,28,40,.98));
+}
+
+.page-home .progress-card .progress-track {
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.30);
+}
+
+.page-home .progress-card .progress-value {
+    box-shadow: 0 0 16px rgba(32,201,151,.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page-home .quick-card,
+    .page-home .service-item {
+        transition:
+            transform 220ms ease,
+            box-shadow 220ms ease,
+            border-color 220ms ease;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-home .quick-card,
+    .page-home .service-item {
+        transition: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .page-home .hero-content {
+        margin-top: 22px;
+    }
+
+    .page-home .home-mosque-art {
+        margin-top: 12px;
+    }
+}
